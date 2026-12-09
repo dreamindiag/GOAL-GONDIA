@@ -1,0 +1,315 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Goal Gondia customer profile, village address, and cashback wallet summary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the customer."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Full customer name."
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Customer 10-digit mobile number for orders and shop counter verification."
+        },
+        "villageAddress": {
+          "type": "string",
+          "description": "Customer village and delivery address in Gondia."
+        },
+        "walletId": {
+          "type": "string",
+          "description": "Short Goal Gondia wallet identifier (e.g. GG-4419)."
+        },
+        "walletBalance": {
+          "type": "integer",
+          "description": "Current available cashback balance in INR."
+        },
+        "totalEarned": {
+          "type": "integer",
+          "description": "Cumulative cashback earned in INR."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "mobile",
+        "villageAddress",
+        "walletId",
+        "walletBalance",
+        "totalEarned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "KiranaOrder": {
+      "title": "KiranaOrder",
+      "description": "Customer Kirana order placed online, via offline SMS, or via Parchi photo with 5-step tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "orderCode": {
+          "type": "string",
+          "description": "Human-readable order code (ORD-..., SMS-..., ORD-P...)."
+        },
+        "itemsSummary": {
+          "type": "string",
+          "description": "Summary of ordered Kirana items and quantities."
+        },
+        "netPaid": {
+          "type": "integer",
+          "description": "Final payable amount in INR."
+        },
+        "walletUsed": {
+          "type": "integer",
+          "description": "Wallet cashback redeemed toward this order in INR."
+        },
+        "cashbackEarn": {
+          "type": "integer",
+          "description": "Coupon cashback to be credited upon delivery in INR."
+        },
+        "cashbackCredited": {
+          "type": "boolean",
+          "description": "Whether cashback has already been credited to wallet."
+        },
+        "orderChannel": {
+          "type": "string",
+          "enum": ["ONLINE_APP", "OFFLINE_SMS", "PARCHI_PHOTO"],
+          "description": "Channel through which the order was placed."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment mode selected by customer."
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "description": "Delivery village address."
+        },
+        "step": {
+          "type": "integer",
+          "description": "Current tracking stage from 0 (Placed) to 4 (Cashback Credited)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Order creation server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "orderCode",
+        "itemsSummary",
+        "netPaid",
+        "walletUsed",
+        "cashbackEarn",
+        "cashbackCredited",
+        "orderChannel",
+        "paymentMethod",
+        "deliveryAddress",
+        "step",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletLedgerEntry": {
+      "title": "WalletLedgerEntry",
+      "description": "Immutable wallet passbook credit/debit entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["CREDIT", "DEBIT"],
+          "description": "Whether this passbook entry credits or debits the wallet."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Positive INR amount."
+        },
+        "title": {
+          "type": "string",
+          "description": "Description of the cashback or redemption event."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Transaction server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "entryType",
+        "amount",
+        "title",
+        "createdAt"
+      ]
+    },
+    "ShopVoucher": {
+      "title": "ShopVoucher",
+      "description": "Offline shop counter cashback voucher for Hand Cash or Kirana Saman (minimum ₹10).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "voucherCode": {
+          "type": "string",
+          "description": "Shop counter code (e.g. GG-4821)."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Voucher value in INR (minimum 10)."
+        },
+        "redeemChoice": {
+          "type": "string",
+          "enum": ["HAND_CASH", "KIRANA_SAMAN"],
+          "description": "What the customer wants to redeem at the shop counter."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "REDEEMED"],
+          "description": "Voucher lifecycle status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Voucher generation server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Voucher update server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "voucherCode",
+        "amount",
+        "redeemChoice",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CscToken": {
+      "title": "CscToken",
+      "description": "In-app CSC Digital Seva application and generated token number.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "tokenCode": {
+          "type": "string",
+          "description": "Generated CSC token code (CSC-GG-XXXX)."
+        },
+        "serviceId": {
+          "type": "string",
+          "description": "CSC service catalog ID."
+        },
+        "serviceTitle": {
+          "type": "string",
+          "description": "CSC service display title."
+        },
+        "applicantName": {
+          "type": "string",
+          "description": "Applicant full name."
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Applicant mobile number."
+        },
+        "village": {
+          "type": "string",
+          "description": "Selected village in Gondia."
+        },
+        "referenceNo": {
+          "type": "string",
+          "description": "Gat number, consumer number, or reference note."
+        },
+        "documentLabel": {
+          "type": "string",
+          "description": "Attached document label or counter verification note."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["SUBMITTED", "PROCESSING", "READY"],
+          "description": "Current CSC application status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Submission server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "tokenCode",
+        "serviceId",
+        "serviceTitle",
+        "applicantName",
+        "mobile",
+        "village",
+        "referenceNo",
+        "documentLabel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated customer profile and cashback wallet summary."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/KiranaOrder" },
+      "description": "User-scoped Kirana orders (Online, Offline SMS, Parchi Photo)."
+    },
+    "/users/{userId}/ledger/{entryId}": {
+      "schema": { "$ref": "#/entities/WalletLedgerEntry" },
+      "description": "User-scoped immutable wallet cashback passbook entries."
+    },
+    "/users/{userId}/vouchers/{voucherId}": {
+      "schema": { "$ref": "#/entities/ShopVoucher" },
+      "description": "User-scoped offline shop redeem vouchers."
+    },
+    "/users/{userId}/cscTokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/CscToken" },
+      "description": "User-scoped in-app CSC Digital Seva applications and tokens."
+    }
+  }
+}

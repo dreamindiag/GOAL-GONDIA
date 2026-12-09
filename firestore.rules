@@ -1,0 +1,216 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    // 1. UserProfile validation helper
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             data.mobile is string && data.mobile.size() <= 15 &&
+             data.villageAddress is string && data.villageAddress.size() <= 200 &&
+             data.walletId is string && data.walletId.size() >= 3 && data.walletId.size() <= 20 &&
+             data.walletBalance is int && data.walletBalance >= 0 && data.walletBalance <= 100000 &&
+             data.totalEarned is int && data.totalEarned >= 0 && data.totalEarned <= 100000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // 2. KiranaOrder validation helper
+    function isValidKiranaOrder(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.orderCode is string && data.orderCode.size() >= 4 && data.orderCode.size() <= 24 &&
+             data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 1000 &&
+             data.netPaid is int && data.netPaid >= 0 && data.netPaid <= 100000 &&
+             data.walletUsed is int && data.walletUsed >= 0 && data.walletUsed <= 100000 &&
+             data.cashbackEarn is int && data.cashbackEarn >= 0 && data.cashbackEarn <= 5000 &&
+             data.cashbackCredited is bool &&
+             data.orderChannel in ['ONLINE_APP', 'OFFLINE_SMS', 'PARCHI_PHOTO'] &&
+             data.paymentMethod is string && data.paymentMethod.size() >= 1 && data.paymentMethod.size() <= 60 &&
+             data.deliveryAddress is string && data.deliveryAddress.size() >= 1 && data.deliveryAddress.size() <= 250 &&
+             data.step is int && data.step >= 0 && data.step <= 4 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // 3. WalletLedgerEntry validation helper
+    function isValidWalletLedgerEntry(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.entryType in ['CREDIT', 'DEBIT'] &&
+             data.amount is int && data.amount >= 1 && data.amount <= 100000 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    // 4. ShopVoucher validation helper
+    function isValidShopVoucher(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.voucherCode is string && data.voucherCode.size() >= 5 && data.voucherCode.size() <= 20 &&
+             data.amount is int && data.amount >= 10 && data.amount <= 100000 &&
+             data.redeemChoice in ['HAND_CASH', 'KIRANA_SAMAN'] &&
+             data.status in ['ACTIVE', 'REDEEMED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // 5. CscToken validation helper
+    function isValidCscToken(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.tokenCode is string && data.tokenCode.size() >= 5 && data.tokenCode.size() <= 24 &&
+             data.serviceId is string && data.serviceId.size() >= 1 && data.serviceId.size() <= 40 &&
+             data.serviceTitle is string && data.serviceTitle.size() >= 1 && data.serviceTitle.size() <= 120 &&
+             data.applicantName is string && data.applicantName.size() >= 1 && data.applicantName.size() <= 80 &&
+             data.mobile is string && data.mobile.size() <= 15 &&
+             data.village is string && data.village.size() >= 1 && data.village.size() <= 80 &&
+             data.referenceNo is string && data.referenceNo.size() >= 1 && data.referenceNo.size() <= 120 &&
+             data.documentLabel is string && data.documentLabel.size() <= 120 &&
+             data.status in ['SUBMITTED', 'PROCESSING', 'READY'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // /users/{userId}
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'mobile', 'villageAddress', 'walletId', 'walletBalance', 'totalEarned', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'mobile', 'villageAddress', 'walletId', 'walletBalance', 'totalEarned', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().walletId == existing().walletId &&
+                       incoming().createdAt == existing().createdAt && (
+                         // Action 1: Update customer profile details
+                         incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'mobile', 'villageAddress', 'updatedAt']) ||
+                         // Action 2: Update wallet balance/earned on order cashback or redemption
+                         incoming().diff(existing()).affectedKeys().hasOnly(['walletBalance', 'totalEarned', 'updatedAt']) ||
+                         // Action 3: Debit wallet balance on checkout or voucher creation
+                         incoming().diff(existing()).affectedKeys().hasOnly(['walletBalance', 'updatedAt'])
+                       );
+
+      allow delete: if false;
+
+      // /users/{userId}/orders/{orderId}
+      match /orders/{orderId} {
+        allow get: if isOwner(userId) && isValidId(orderId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(orderId) &&
+                         incoming().keys().hasAll(['userId', 'orderCode', 'itemsSummary', 'netPaid', 'walletUsed', 'cashbackEarn', 'cashbackCredited', 'orderChannel', 'paymentMethod', 'deliveryAddress', 'step', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'orderCode', 'itemsSummary', 'netPaid', 'walletUsed', 'cashbackEarn', 'cashbackCredited', 'orderChannel', 'paymentMethod', 'deliveryAddress', 'step', 'createdAt', 'updatedAt']) &&
+                         isValidKiranaOrder(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(orderId) &&
+                         isValidKiranaOrder(incoming(), userId) &&
+                         existing().step < 4 &&
+                         incoming().step >= existing().step &&
+                         incoming().userId == existing().userId &&
+                         incoming().orderCode == existing().orderCode &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['step', 'cashbackCredited', 'updatedAt']);
+
+        allow delete: if false;
+      }
+
+      // /users/{userId}/ledger/{entryId}
+      match /ledger/{entryId} {
+        allow get: if isOwner(userId) && isValidId(entryId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(entryId) &&
+                         incoming().keys().hasAll(['userId', 'entryType', 'amount', 'title', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'entryType', 'amount', 'title', 'createdAt']) &&
+                         isValidWalletLedgerEntry(incoming(), userId);
+
+        allow update, delete: if false;
+      }
+
+      // /users/{userId}/vouchers/{voucherId}
+      match /vouchers/{voucherId} {
+        allow get: if isOwner(userId) && isValidId(voucherId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(voucherId) &&
+                         incoming().keys().hasAll(['userId', 'voucherCode', 'amount', 'redeemChoice', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'voucherCode', 'amount', 'redeemChoice', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().status == 'ACTIVE' &&
+                         isValidShopVoucher(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(voucherId) &&
+                         isValidShopVoucher(incoming(), userId) &&
+                         existing().status == 'ACTIVE' &&
+                         incoming().status == 'REDEEMED' &&
+                         incoming().userId == existing().userId &&
+                         incoming().voucherCode == existing().voucherCode &&
+                         incoming().amount == existing().amount &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+        allow delete: if false;
+      }
+
+      // /users/{userId}/cscTokens/{tokenId}
+      match /cscTokens/{tokenId} {
+        allow get: if isOwner(userId) && isValidId(tokenId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(tokenId) &&
+                         incoming().keys().hasAll(['userId', 'tokenCode', 'serviceId', 'serviceTitle', 'applicantName', 'mobile', 'village', 'referenceNo', 'documentLabel', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'tokenCode', 'serviceId', 'serviceTitle', 'applicantName', 'mobile', 'village', 'referenceNo', 'documentLabel', 'status', 'createdAt', 'updatedAt']) &&
+                         isValidCscToken(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(tokenId) &&
+                         isValidCscToken(incoming(), userId) &&
+                         existing().status != 'READY' &&
+                         incoming().userId == existing().userId &&
+                         incoming().tokenCode == existing().tokenCode &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+        allow delete: if false;
+      }
+    }
+  }
+}

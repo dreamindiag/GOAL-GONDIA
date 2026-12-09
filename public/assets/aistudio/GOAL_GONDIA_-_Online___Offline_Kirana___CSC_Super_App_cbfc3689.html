@@ -1,0 +1,3765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GOAL GONDIA — Online & Offline Kirana + In-App CSC Digital Seva App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS: LIGHT & DARK MODE + FLIPKART BRAND PALETTE
+       ========================================================================= */
+    :root {
+      --bg-outer: radial-gradient(circle at top, #dbeafe 0%, #e2e8f0 55%, #cbd5e1 100%);
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --brand-blue: #2874f0;
+      --brand-yellow: #ffe500;
+      --coupon-bg: #ecfdf5;
+      --coupon-border: #10b981;
+      --coupon-text: #065f46;
+    }
+
+    html.dark {
+      --bg-outer: radial-gradient(circle at top, #0f172a 0%, #020617 65%, #000000 100%);
+      --bg-app: #0b1120;
+      --bg-card: #131c31;
+      --bg-subtle: #1a253c;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #26334d;
+      --brand-blue: #2563eb;
+      --brand-yellow: #facc15;
+      --coupon-bg: rgba(16, 185, 129, 0.14);
+      --coupon-border: #34d399;
+      --coupon-text: #6ee7b7;
+    }
+
+    * {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg-outer);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .app-shell {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      box-shadow: 0 28px 70px -15px rgba(2, 6, 23, 0.45), 0 0 0 1px rgba(148, 163, 184, 0.18);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .text-main { color: var(--text-main); }
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+    .border-theme { border-color: var(--border-color); }
+
+    /* Perforated Flipkart-Style Coupon Ticket Badge */
+    .coupon-ticket {
+      position: relative;
+      background: var(--coupon-bg);
+      border: 1.5px dashed var(--coupon-border);
+      color: var(--coupon-text);
+      border-radius: 10px;
+    }
+    .coupon-ticket::before,
+    .coupon-ticket::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: var(--bg-card);
+      transform: translateY(-50%);
+    }
+    .coupon-ticket::before { left: -5px; }
+    .coupon-ticket::after { right: -5px; }
+
+    /* Smooth Keyframe Animations */
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(1.5deg); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(100%); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes bounceTiny {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+    @keyframes aiGlow {
+      0%, 100% { box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45); }
+      50% { box-shadow: 0 8px 30px rgba(16, 185, 129, 0.65); }
+    }
+    .anim-float { animation: floatLogo 3s ease-in-out infinite; }
+    .anim-pulse-ring { animation: pulseRing 2.2s infinite; }
+    .anim-sheet-up { animation: sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-bounce-icon { animation: bounceTiny 0.35s ease-out; }
+    .anim-ai-glow { animation: aiGlow 2.8s ease-in-out infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="flex justify-center items-start sm:items-center sm:py-4 antialiased">
+
+  <!-- TOAST NOTIFICATION CONTAINER (Never uses alert()) -->
+  <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-[130] w-[92%] max-w-[400px] pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- MAIN RESPONSIVE MOBILE SUPER APP CONTAINER -->
+  <div class="w-full max-w-[440px] h-[100dvh] sm:h-[860px] sm:max-h-[95vh] app-shell sm:rounded-[34px] overflow-hidden flex flex-col relative">
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 1: PERMANENT MOBILE OTP LOGIN & ₹5 SIGNUP BONUS SCREEN         -->
+    <!-- ===================================================================== -->
+    <section id="loginScreen" class="flex-1 flex flex-col justify-between bg-gradient-to-b from-[#2874f0] via-[#1d4ed8] to-slate-900/95 p-5 overflow-y-auto no-scrollbar">
+      <!-- Top Bar: Language (EN / हिंदी / मराठी) & Light/Dark Toggle -->
+      <div class="flex items-center justify-between text-white">
+        <div class="flex items-center gap-1 bg-white/15 backdrop-blur-sm p-1 rounded-full border border-white/20 text-[10px] font-black">
+          <button type="button" onclick="setAppLanguage('en')" class="lang-pill px-2 py-0.5 rounded-full transition" data-lang="en">EN</button>
+          <button type="button" onclick="setAppLanguage('hi')" class="lang-pill px-2 py-0.5 rounded-full transition" data-lang="hi">हिंदी</button>
+          <button type="button" onclick="setAppLanguage('mr')" class="lang-pill px-2 py-0.5 rounded-full transition" data-lang="mr">मराठी</button>
+        </div>
+        <button type="button" onclick="toggleThemeMode()" class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold text-white">
+          <span class="themeIconLabel">☀️ Light</span>
+        </button>
+      </div>
+
+      <!-- Brand Logo & Welcome Cashback Hero -->
+      <div class="pt-2 text-center text-white">
+        <div class="mx-auto w-20 h-20 rounded-3xl bg-white shadow-2xl flex items-center justify-center mb-2.5 anim-float">
+          <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+            <rect x="6" y="8" width="52" height="48" rx="14" fill="#2874F0"/>
+            <path d="M17 25H47L44 46H20L17 25Z" fill="#FFE500"/>
+            <path d="M24 25V20C24 15.5817 27.5817 12 32 12C36.4183 12 40 15.5817 40 20V25" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="26" cy="34" r="2.5" fill="#1E3A8A"/>
+            <circle cx="38" cy="34" r="2.5" fill="#1E3A8A"/>
+            <path d="M26 39.5C28.5 42 35.5 42 38 39.5" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-bold tracking-wide text-[#ffe500] border border-white/20">
+          <span>★</span> <span data-i18n="trusted_tag">APNI BHAROSEMAND DUKAN</span>
+        </div>
+        <h1 class="text-2xl font-black tracking-tight mt-1">GOAL GONDIA</h1>
+        <p class="text-xs text-blue-100 mt-0.5" data-i18n="brand_sub">Online + Offline Kirana Store & CSC Digital Seva</p>
+
+        <div class="mt-2.5 inline-flex items-center gap-1.5 bg-[#ffe500] text-slate-950 font-extrabold text-xs px-3.5 py-1.5 rounded-full shadow-lg anim-pulse-ring">
+          <span>🎟️</span> <span data-i18n="signup_bonus_badge">Pehli Baar Login Par ₹5 Coupon Cashback!</span>
+        </div>
+      </div>
+
+      <!-- Login Card -->
+      <div class="surface-card rounded-3xl p-5 shadow-2xl border my-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-main" data-i18n="login_title">Mobile Number se Login</h2>
+          <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Online + Offline</span>
+        </div>
+        <p class="text-[11px] text-mut mt-1 leading-relaxed" data-i18n="login_desc">
+          Aapka account aur cashback hamesha surakshit rehta hai. Internet na ho tab bhi Offline SMS se order aur cashback chalta hai.
+        </p>
+
+        <div class="mt-3.5 space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-sec mb-1" data-i18n="mobile_label">10-Digit Mobile Number *</label>
+            <div class="flex rounded-2xl border-2 border-theme overflow-hidden focus-within:border-[#2874f0] transition">
+              <span class="surface-subtle px-3.5 py-2.5 text-sm font-extrabold text-sec border-r border-theme flex items-center">+91</span>
+              <input id="inputMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210"
+                class="w-full px-3 py-2.5 text-sm font-bold bg-transparent text-main outline-none" />
+            </div>
+          </div>
+
+          <div id="newCustomerNameWrap" class="hidden">
+            <label class="block text-xs font-bold text-sec mb-1" data-i18n="name_label">Aapka Pura Naam (₹5 Bonus ke liye) *</label>
+            <input id="inputFullName" type="text" placeholder="Apna pura naam likhein..."
+              class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-theme bg-transparent text-main text-sm font-semibold outline-none focus:border-[#2874f0]" />
+          </div>
+
+          <div id="otpBoxWrap" class="hidden space-y-2 bg-blue-500/10 p-3 rounded-2xl border border-blue-400/30">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-main">4-Digit OTP Dalein</label>
+              <button type="button" onclick="autoFillOtp()"
+                class="text-[11px] font-extrabold bg-emerald-600 text-white px-2.5 py-1 rounded-full shadow-sm active:scale-95 transition">
+                ⚡ Auto-Fill OTP (<span id="otpHintCode">4419</span>)
+              </button>
+            </div>
+            <input id="inputOtp" type="tel" maxlength="4" inputmode="numeric" placeholder="• • • •"
+              class="w-full px-3 py-2 rounded-xl border border-blue-400/40 surface-card text-center tracking-[0.6em] text-lg font-black text-[#2874f0] outline-none" />
+          </div>
+
+          <button id="btnRequestOtp" onclick="requestLoginOtp()"
+            class="w-full py-3 rounded-2xl bg-[#2874f0] hover:bg-blue-700 text-white font-extrabold text-sm shadow-lg shadow-blue-600/30 transition active:scale-[0.98]" data-i18n="btn_send_otp">
+            OTP Bhejein & Aage Badhein →
+          </button>
+
+          <button id="btnConfirmOtp" onclick="verifyLoginOtp()"
+            class="hidden w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition active:scale-[0.98]" data-i18n="btn_verify_otp">
+            ✓ Verify & GOAL GONDIA Kholein
+          </button>
+        </div>
+
+        <!-- Instant 1-Tap Demo Login Buttons -->
+        <div class="mt-3.5 pt-3 border-t border-theme">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-mut mb-2">Instant Demo Login:</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="quickStartAccount('new')"
+              class="p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-left transition">
+              <div class="text-xs font-extrabold text-main">+ Naya Customer</div>
+              <div class="text-[10px] text-amber-600 dark:text-amber-300 font-semibold">₹5 Bonus ke saath</div>
+            </button>
+            <button type="button" onclick="quickStartAccount('returning')"
+              class="p-2.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/40 text-left transition">
+              <div class="text-xs font-extrabold text-main">Purana Customer</div>
+              <div class="text-[10px] text-blue-600 dark:text-blue-300 font-semibold">Wallet Restore Demo</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Address Footer -->
+      <div class="text-center text-[11px] text-blue-100 font-medium pb-1 leading-snug">
+        📍 At. Mehatakheda, Post. Kadikasa, Ta. Deori,<br/>Dist. Gondia, Maharashtra - 441901
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 2: LOGGED-IN PUBLIC CUSTOMER APPLICATION (FLIPKART EDITION)    -->
+    <!-- ===================================================================== -->
+    <section id="mainCustomerApp" class="hidden flex-1 flex flex-col h-full overflow-hidden relative">
+
+      <!-- STICKY FLIPKART-INSPIRED ROYAL BLUE HEADER -->
+      <header class="bg-gradient-to-r from-[#2874f0] via-[#1d4ed8] to-[#2563eb] text-white px-3 pt-2 pb-2.5 shadow-md z-20 shrink-0">
+        <div class="flex items-center justify-between gap-1">
+          <!-- Left: Hamburger + GOAL GONDIA Brand -->
+          <div class="flex items-center gap-1.5 min-w-0">
+            <button onclick="openSideDrawer()" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition shrink-0" aria-label="Menu">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h14M4 18h10"/>
+              </svg>
+            </button>
+            <div onclick="switchTab('home')" class="flex items-center gap-1.5 cursor-pointer min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-[#ffe500] text-blue-950 flex items-center justify-center font-black text-xs shadow-sm shrink-0">
+                GG
+              </div>
+              <div class="truncate">
+                <div class="text-sm font-black tracking-tight leading-none flex items-center gap-1">
+                  GOAL GONDIA
+                  <span class="text-[9px] italic font-extrabold text-[#ffe500]">Plus</span>
+                </div>
+                <div class="text-[10px] text-blue-100 font-medium mt-0.5 truncate">Mehatakheda • Kadikasa</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Online/Offline Switch + Theme + Language + Wallet -->
+          <div class="flex items-center gap-1 shrink-0">
+            <!-- Hybrid Network Status Pill (Tap to simulate Offline Mode) -->
+            <button onclick="toggleSimulatedNetwork()" id="networkStatusPill" title="Tap to test Online / Offline Mode"
+              class="px-2 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/50 text-[9px] font-black flex items-center gap-1 transition">
+              <span id="netDot" class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+              <span id="netText">Online</span>
+            </button>
+
+            <button onclick="toggleThemeMode()" title="Light / Dark Mode"
+              class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs transition">
+              <span class="themeIconShort">☀️</span>
+            </button>
+
+            <button onclick="cycleLanguage()" title="Switch Language (EN / हिंदी / मराठी)"
+              class="px-1.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[9px] font-black border border-white/20 transition">
+              <span id="headerLangBadge">EN</span>
+            </button>
+
+            <button onclick="switchTab('wallet')"
+              class="flex items-center gap-1 bg-white text-slate-900 pl-1.5 pr-2 py-1 rounded-full shadow-md hover:bg-amber-50 active:scale-95 transition">
+              <span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-black">₹</span>
+              <span id="topHeaderWallet" class="text-xs font-black text-emerald-700 leading-tight">₹0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Flipkart-Style Search Bar + QR Pay + AI Quick Trigger -->
+        <div class="mt-2 flex items-center gap-1.5">
+          <div class="relative flex-1">
+            <input id="globalSearchInput" type="text" oninput="onSearchQueryChange(this.value)"
+              placeholder="Tata Agni, Everest Masala, ₹5-₹200 saman khojein..."
+              class="w-full pl-8 pr-7 py-2 rounded-xl bg-white text-slate-900 text-xs font-semibold placeholder-slate-400 outline-none shadow-inner" />
+            <svg class="w-4 h-4 text-[#2874f0] absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <button id="btnClearSearch" onclick="clearSearch()" class="hidden absolute right-2 top-2 text-slate-400 hover:text-slate-700 text-xs font-bold">✕</button>
+          </div>
+          <button onclick="openUpiQrModal()" title="GPay / PhonePe QR Code"
+            class="px-2.5 py-2 rounded-xl bg-white text-slate-900 font-black text-[11px] shadow flex items-center gap-1 shrink-0 active:scale-95 transition">
+            <span>📲</span><span>QR</span>
+          </button>
+          <button onclick="openAiDrawer()"
+            class="px-2.5 py-2 rounded-xl bg-[#ffe500] text-slate-950 font-black text-[11px] shadow flex items-center gap-1 shrink-0 active:scale-95 transition">
+            <span>✨</span><span>AI</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- OFFLINE MODE & PENDING SYNC BANNER -->
+      <div id="offlineAlertStrip" class="hidden bg-amber-500 text-slate-950 px-3 py-1.5 text-[11px] font-black flex items-center justify-between shrink-0 z-10">
+        <span id="offlineStripMsg">🟠 Offline Mode Active — Bina Internet SMS & Offline Order Chalu Hai!</span>
+        <button onclick="syncOfflineQueueNow()" id="btnSyncOffline" class="hidden bg-slate-950 text-[#ffe500] px-2 py-0.5 rounded-full text-[10px]">
+          Sync Now
+        </button>
+      </div>
+
+      <!-- SCROLLABLE MAIN VIEWPORT -->
+      <main id="mainScrollViewport" class="flex-1 overflow-y-auto no-scrollbar pb-28">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: HOME (TOP 5 SLIDERS -> CATEGORIES & BANNERS -> KIRANA -> 3 SLIDERS -> CSC) -->
+        <!-- =============================================================== -->
+        <div id="viewHome" class="space-y-2.5">
+
+          <!-- TOP 5 AUTO-SLIDING PROMOTIONAL BANNERS -->
+          <div class="surface-card p-2.5 shadow-sm border-b">
+            <div class="relative rounded-2xl overflow-hidden h-36 shadow-sm select-none">
+              <div id="topBannerTrack" class="flex transition-transform duration-500 ease-out h-full">
+                <!-- Slide 1 -->
+                <div class="min-w-full h-full bg-gradient-to-r from-red-600 via-orange-600 to-amber-500 p-4 text-white flex items-center justify-between">
+                  <div class="max-w-[68%]">
+                    <span class="text-[10px] font-black uppercase bg-black/25 px-2 py-0.5 rounded-full">₹5 se ₹200 Sabhi Saman</span>
+                    <h3 class="text-base font-black mt-1 leading-snug">Tata Agni Tea & Everest Masala Store!</h3>
+                    <p class="text-[11px] text-amber-100 mt-0.5">₹5-₹10 chhoti jarurat se lekar ₹200 tak sabhi real saman.</p>
+                  </div>
+                  <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shadow-inner">🫖</div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="min-w-full h-full bg-gradient-to-r from-[#2874f0] via-indigo-700 to-purple-700 p-4 text-white flex items-center justify-between">
+                  <div class="max-w-[68%]">
+                    <span class="text-[10px] font-black uppercase bg-[#ffe500] text-slate-950 px-2 py-0.5 rounded-full">Online + Offline SMS Order</span>
+                    <h3 class="text-base font-black mt-1 leading-snug">Net Band Ho Tab Bhi SMS Se Order Karein!</h3>
+                    <p class="text-[11px] text-blue-100 mt-0.5">Online server + Offline SMS dono system ek hi app me.</p>
+                  </div>
+                  <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shadow-inner">📩</div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="min-w-full h-full bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 p-4 text-white flex items-center justify-between">
+                  <div class="max-w-[68%]">
+                    <span class="text-[10px] font-black uppercase bg-white/25 px-2 py-0.5 rounded-full">🎟️ Coupon Cashback</span>
+                    <h3 class="text-base font-black mt-1 leading-snug">Refined Oil, Tea & Masala Par Coupon Cashback!</h3>
+                    <p class="text-[11px] text-emerald-100 mt-0.5">Har item ke rate ke hisab se wallet me pakka cashback.</p>
+                  </div>
+                  <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shadow-inner">🛢️</div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="min-w-full h-full bg-gradient-to-r from-amber-600 via-yellow-600 to-orange-500 p-4 text-white flex items-center justify-between">
+                  <div class="max-w-[68%]">
+                    <span class="text-[10px] font-black uppercase bg-black/25 px-2 py-0.5 rounded-full">Wholesale Darjan Deal</span>
+                    <h3 class="text-base font-black mt-1 leading-snug">1 Darjan (12 Sabun) Par Wholesale Rate!</h3>
+                    <p class="text-[11px] text-amber-100 mt-0.5">Lux, Lifebuoy, Dettol, Santoor, Rin 12 pcs par bachat.</p>
+                  </div>
+                  <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shadow-inner">🧼</div>
+                </div>
+                <!-- Slide 5 -->
+                <div class="min-w-full h-full bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 p-4 text-white flex items-center justify-between">
+                  <div class="max-w-[68%]">
+                    <span class="text-[10px] font-black uppercase bg-[#ffe500] text-slate-950 px-2 py-0.5 rounded-full">GPay • PhonePe • QR + CSC</span>
+                    <h3 class="text-base font-black mt-1 leading-snug">UPI QR Payment & In-App CSC Seva!</h3>
+                    <p class="text-[11px] text-slate-200 mt-0.5">GPay/PhonePe QR scan karein ya COD / Shop Cashback lein.</p>
+                  </div>
+                  <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shadow-inner">🏛️</div>
+                </div>
+              </div>
+
+              <button onclick="stepTopBanner(-1)" class="absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-black/40 text-white flex items-center justify-center text-sm font-bold">‹</button>
+              <button onclick="stepTopBanner(1)" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-black/40 text-white flex items-center justify-center text-sm font-bold">›</button>
+              <div id="topBannerDots" class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5"></div>
+            </div>
+
+            <!-- ALL CATEGORIES FILTER STRIP -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pt-3 pb-1">
+              <button onclick="selectCategoryFilter('all')" data-cat="all"
+                class="cat-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#2874f0] text-white shadow-sm shrink-0 transition">
+                <span>🛒</span> <span>All (₹5-₹200)</span>
+              </button>
+              <button onclick="selectCategoryFilter('mini')" data-cat="mini"
+                class="cat-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold surface-subtle border shrink-0 transition">
+                <span>🪙</span> <span>₹5-₹20 Chhoti Jarurat</span>
+              </button>
+              <button onclick="selectCategoryFilter('tea')" data-cat="tea"
+                class="cat-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold surface-subtle border shrink-0 transition">
+                <span>🫖</span> <span>Chai (Tata Agni)</span>
+              </button>
+              <button onclick="selectCategoryFilter('masala')" data-cat="masala"
+                class="cat-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold surface-subtle border shrink-0 transition">
+                <span>🌶️</span> <span>Everest Masala</span>
+              </button>
+              <button onclick="selectCategoryFilter('soap')" data-cat="soap"
+                class="cat-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold surface-subtle border shrink-0 transition">
+                <span>🧼</span> <span>Darjan Sabun</span>
+              </button>
+              <button onclick="selectCategoryFilter('oil')" data-cat="oil"
+                class="cat-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold surface-subtle border shrink-0 transition">
+                <span>🛢️</span> <span>Refined Oil</span>
+              </button>
+              <button onclick="selectCategoryFilter('ration')" data-cat="ration"
+                class="cat-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold surface-subtle border shrink-0 transition">
+                <span>🌾</span> <span>Atta, Dal & Ration</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- QUICK VILLAGE ACTIONS: OFFLINE SMS ORDER + PARCHI PHOTO + GPAY/PHONEPE QR + WHATSAPP -->
+          <div class="px-2.5 grid grid-cols-4 gap-1.5">
+            <button onclick="openOfflineSmsModal()"
+              class="surface-card border rounded-2xl p-2 text-center shadow-sm hover:border-amber-500 transition active:scale-[0.98]">
+              <div class="w-8 h-8 mx-auto rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-300 flex items-center justify-center text-base">📩</div>
+              <div class="text-[10px] font-black text-main mt-1 leading-tight">Offline SMS</div>
+              <div class="text-[8px] text-mut">Bina Net</div>
+            </button>
+
+            <button onclick="openParchiOrderModal()"
+              class="surface-card border rounded-2xl p-2 text-center shadow-sm hover:border-[#2874f0] transition active:scale-[0.98]">
+              <div class="w-8 h-8 mx-auto rounded-xl bg-blue-500/15 text-[#2874f0] dark:text-blue-300 flex items-center justify-center text-base">📸</div>
+              <div class="text-[10px] font-black text-main mt-1 leading-tight">Parchi Photo</div>
+              <div class="text-[8px] text-mut">List Photo</div>
+            </button>
+
+            <button onclick="openUpiQrModal()"
+              class="surface-card border rounded-2xl p-2 text-center shadow-sm hover:border-emerald-500 transition active:scale-[0.98]">
+              <div class="w-8 h-8 mx-auto rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-base">📲</div>
+              <div class="text-[10px] font-black text-main mt-1 leading-tight">GPay / QR</div>
+              <div class="text-[8px] text-mut">Scan & Pay</div>
+            </button>
+
+            <button onclick="shareAppOnWhatsApp()"
+              class="surface-card border rounded-2xl p-2 text-center shadow-sm hover:border-emerald-500 transition active:scale-[0.98]">
+              <div class="w-8 h-8 mx-auto rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-base">💬</div>
+              <div class="text-[10px] font-black text-main mt-1 leading-tight">WhatsApp</div>
+              <div class="text-[8px] text-mut">Share App</div>
+            </button>
+          </div>
+
+          <!-- DYNAMIC CATEGORY BANNER + CATEGORY-GROUPED KIRANA STORE (₹5 TO ₹200) -->
+          <div id="homeCategoryShowcase" class="space-y-3"></div>
+
+          <!-- MIDDLE 3 AUTO-SLIDING BANNERS (BELOW KIRANA SECTION) -->
+          <div class="surface-card p-2.5 shadow-sm border-y">
+            <div class="flex items-center justify-between mb-1.5 px-1">
+              <span class="text-xs font-extrabold text-main">🎟️ Gaon Bachat Coupons, UPI QR & Offline SMS</span>
+              <span class="text-[10px] font-semibold text-mut">3 Offers</span>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden h-28 shadow-sm select-none">
+              <div id="midBannerTrack" class="flex transition-transform duration-500 ease-out h-full">
+                <!-- Mid Slide 1 -->
+                <div class="min-w-full h-full bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 p-3.5 text-white flex items-center justify-between">
+                  <div class="max-w-[74%]">
+                    <span class="text-[9px] font-black uppercase bg-black/25 px-2 py-0.5 rounded">Coupon: GONDIA10 / AGNI5</span>
+                    <div class="text-sm font-black mt-1 leading-tight">Cart Me Coupon Lagayein & Extra Cashback Payein!</div>
+                    <div class="text-[11px] text-amber-100 mt-0.5">₹5 se ₹200 tak har saman par rate ke hisab se cashback.</div>
+                  </div>
+                  <span class="text-3xl">🎟️</span>
+                </div>
+                <!-- Mid Slide 2 -->
+                <div class="min-w-full h-full bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 p-3.5 text-white flex items-center justify-between">
+                  <div class="max-w-[74%]">
+                    <span class="text-[9px] font-black uppercase bg-black/25 px-2 py-0.5 rounded">No-GPay Cashback Redeem</span>
+                    <div class="text-sm font-black mt-1 leading-tight">Wallet ₹10 Hone Par Dukan Se Hand Cash Lein</div>
+                    <div class="text-[11px] text-emerald-100 mt-0.5">Voucher Code banayein ya WhatsApp par share karein.</div>
+                  </div>
+                  <span class="text-3xl">💵</span>
+                </div>
+                <!-- Mid Slide 3 -->
+                <div class="min-w-full h-full bg-gradient-to-r from-blue-800 via-blue-700 to-sky-600 p-3.5 text-white flex items-center justify-between">
+                  <div class="max-w-[74%]">
+                    <span class="text-[9px] font-black uppercase bg-black/25 px-2 py-0.5 rounded">Hybrid Online + SMS</span>
+                    <div class="text-sm font-black mt-1 leading-tight">Internet Ho Ya Na Ho — Order Hamesha Chalega!</div>
+                    <div class="text-[11px] text-blue-100 mt-0.5">Online server sync + Direct Offline SMS order ready.</div>
+                  </div>
+                  <span class="text-3xl">📩</span>
+                </div>
+              </div>
+              <div id="midBannerDots" class="absolute bottom-1.5 left-1/2 -translate-x-1/2 flex gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- IN-APP CSC DIGITAL SEVA CENTER (BELOW 3 BANNERS — ZERO EXTERNAL LINKS) -->
+          <div id="homeCscSection" class="surface-card p-3.5 shadow-sm border-t-4 border-[#2874f0]">
+            <div class="bg-gradient-to-r from-indigo-950 via-blue-900 to-indigo-800 rounded-2xl p-3.5 text-white mb-3 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-black bg-[#ffe500] text-slate-950 px-2 py-0.5 rounded-full">DIGITAL SEVA • 100% IN-APP</span>
+                  <h2 class="text-base font-black mt-1" data-i18n="csc_heading">GOAL GONDIA CSC Seva Kendra</h2>
+                  <p class="text-[11px] text-blue-200 mt-0.5 leading-snug" data-i18n="csc_sub">Koi bahari site link nahi — seedha app ke andar form bharein aur token number payein!</p>
+                </div>
+                <div class="text-3xl shrink-0">🇮🇳</div>
+              </div>
+            </div>
+
+            <div id="homeCscGrid" class="grid grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- FULL SHOP ADDRESS FOOTER -->
+          <footer class="bg-slate-950 text-slate-300 p-4 text-center rounded-t-3xl">
+            <div class="text-xs font-black text-[#ffe500] tracking-wide">GOAL GONDIA KIRANA & CSC CENTER</div>
+            <p class="text-[11px] text-slate-300 mt-1">At. Mehatakheda, Post. Kadikasa, Ta. Deori, Dist. Gondia, Maharashtra - 441901</p>
+            <p class="text-[10px] text-slate-400 mt-1">Online + Offline SMS Kirana & Digital Seva Super App</p>
+          </footer>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: DEDICATED KIRANA CATALOG (ALL CATEGORIES & BANNERS)      -->
+        <!-- =============================================================== -->
+        <div id="viewKirana" class="hidden p-3 space-y-3">
+          <div class="bg-gradient-to-r from-[#2874f0] to-indigo-700 rounded-2xl p-3.5 text-white flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-black">All Kirana Categories (₹5 – ₹200)</h2>
+              <p class="text-[11px] text-blue-100 mt-0.5">Tata Agni, Everest Masala, Darjan Sabun, Oil & Chhoti Jarurat</p>
+            </div>
+            <button onclick="openOfflineSmsModal()" class="px-3 py-1.5 rounded-xl bg-[#ffe500] text-slate-950 font-black text-[11px] shrink-0">
+              📩 SMS Order
+            </button>
+          </div>
+          <div id="dedicatedCategoryShowcase" class="space-y-3"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: DEDICATED IN-APP CSC SEVA CENTER & MY TOKENS             -->
+        <!-- =============================================================== -->
+        <div id="viewCsc" class="hidden p-3 space-y-3">
+          <div class="bg-gradient-to-r from-indigo-900 to-blue-800 rounded-2xl p-4 text-white">
+            <span class="text-[10px] font-black bg-[#ffe500] text-slate-950 px-2 py-0.5 rounded-full">ZERO EXTERNAL LINKS</span>
+            <h2 class="text-base font-black mt-1">CSC Digital Seva Kendra</h2>
+            <p class="text-[11px] text-blue-200 mt-0.5">Mehatakheda, Post Kadikasa, Ta. Deori, Dist. Gondia - 441901</p>
+          </div>
+
+          <div id="dedicatedCscGrid" class="grid grid-cols-2 gap-2.5"></div>
+
+          <div class="surface-card rounded-2xl p-3.5 shadow-sm border">
+            <h3 class="text-sm font-black text-main mb-2">📋 Mere CSC Seva Tokens & Status</h3>
+            <div id="cscTokensList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: WALLET, UPI QR PAY & OFFLINE SHOP VOUCHER GENERATOR      -->
+        <!-- =============================================================== -->
+        <div id="viewWallet" class="hidden p-3 space-y-3">
+          <!-- Wallet Balance Card -->
+          <div class="bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-700 rounded-3xl p-4 text-white shadow-lg">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-emerald-100 font-semibold">GOAL GONDIA Wallet Balance</div>
+                <div id="walletMainBalance" class="text-3xl font-black mt-1">₹0</div>
+                <div id="walletSubInfo" class="text-[11px] text-emerald-100 mt-1">Wallet ID: GG-0000</div>
+              </div>
+              <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-3xl">👛</div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between text-[11px]">
+              <span>Total Earned: <strong id="walletTotalEarned">₹0</strong></span>
+              <span id="walletMinRuleBadge" class="px-2.5 py-0.5 rounded-full bg-[#ffe500] text-slate-950 font-black">Min ₹10 Rule</span>
+            </div>
+          </div>
+
+          <!-- GPAY / PHONEPE / PAYTM / BHIM UPI QR PAYMENT CARD -->
+          <div class="surface-card rounded-3xl p-3.5 shadow-sm border flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-black uppercase bg-blue-500/15 text-[#2874f0] dark:text-blue-300 px-2 py-0.5 rounded-full">Instant UPI QR</span>
+              <h3 class="text-sm font-black text-main mt-1">GPay • PhonePe • Paytm QR</h3>
+              <p class="text-[11px] text-mut mt-0.5">Dukan par ya order ke liye seedha QR scan karke payment karein.</p>
+              <button onclick="openUpiQrModal()" class="mt-2 px-3 py-1.5 rounded-xl bg-[#2874f0] text-white text-xs font-black shadow-sm">
+                📲 Open QR Code & UPI Logos
+              </button>
+            </div>
+            <div onclick="openUpiQrModal()" class="cursor-pointer w-16 h-16 rounded-2xl border-2 border-[#2874f0] p-1.5 bg-white shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 36 36" class="w-full h-full">
+                <rect x="2" y="2" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                <rect x="5" y="5" width="4" height="4" fill="#0f172a"/>
+                <rect x="24" y="2" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                <rect x="27" y="5" width="4" height="4" fill="#0f172a"/>
+                <rect x="2" y="24" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                <rect x="5" y="27" width="4" height="4" fill="#0f172a"/>
+                <rect x="15" y="4" width="4" height="4" fill="#2874f0"/>
+                <rect x="15" y="15" width="6" height="6" fill="#10b981"/>
+                <rect x="24" y="16" width="4" height="4" fill="#0f172a"/>
+                <rect x="16" y="25" width="5" height="5" fill="#0f172a"/>
+                <rect x="25" y="25" width="8" height="8" fill="#2874f0"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- ACTIVE CASHBACK COUPONS STRIP -->
+          <div class="surface-card rounded-3xl p-3.5 shadow-sm border">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-black text-main">🎟️ Active Cashback Coupons (Cart Me Lagayein)</h3>
+              <span class="text-[10px] font-bold text-emerald-600">Tap to Select</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="copyCouponCode('AGNI5')" class="coupon-ticket p-2 text-left transition active:scale-95">
+                <div class="text-[9px] font-black">AGNI5</div>
+                <div class="text-[11px] font-black mt-0.5">+₹5 Back</div>
+                <div class="text-[8px] opacity-80">₹80+ Order</div>
+              </button>
+              <button onclick="copyCouponCode('OIL5PLUS')" class="coupon-ticket p-2 text-left transition active:scale-95">
+                <div class="text-[9px] font-black">OIL5PLUS</div>
+                <div class="text-[11px] font-black mt-0.5">+₹5 Back</div>
+                <div class="text-[8px] opacity-80">₹100+ Order</div>
+              </button>
+              <button onclick="copyCouponCode('GONDIA10')" class="coupon-ticket p-2 text-left transition active:scale-95">
+                <div class="text-[9px] font-black">GONDIA10</div>
+                <div class="text-[11px] font-black mt-0.5">+₹10 Back</div>
+                <div class="text-[8px] opacity-80">₹200+ Order</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- OFFLINE SHOP REDEEM VOUCHER GENERATOR (FOR NON-GPAY / NON-UPI CUSTOMERS) -->
+          <div class="surface-card rounded-3xl p-4 shadow-sm border-2 border-amber-400/70">
+            <div class="flex items-start gap-2.5">
+              <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-300 flex items-center justify-center text-xl shrink-0">🎟️</div>
+              <div>
+                <h3 class="text-sm font-black text-main">Generate Shop Cashback Code</h3>
+                <p class="text-[11px] text-sec mt-0.5 leading-relaxed">
+                  Agar aap GPay/PhonePe nahi chalate, to yahan se <strong>Shop Redeem Voucher</strong> banayein aur GOAL GONDIA dukan counter par dikhakar <strong>Hand Cash (नकद पैसे)</strong> ya <strong>Kirana Saman (राशन सामान)</strong> lein!
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-3 surface-subtle p-3 rounded-2xl border space-y-3">
+              <div>
+                <label class="block text-xs font-extrabold text-sec mb-1.5">Dukan Par Kya Lena Hai?</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="voucherChoice" value="Hand Cash (नकद पैसे)" checked class="peer hidden" />
+                    <div class="p-2.5 rounded-xl border-2 border-theme surface-card peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 text-center transition">
+                      <div class="text-lg">💵</div>
+                      <div class="text-xs font-extrabold text-main">Hand Cash</div>
+                      <div class="text-[10px] text-mut">नकद पैसे</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="voucherChoice" value="Kirana Saman (राशन सामान)" class="peer hidden" />
+                    <div class="p-2.5 rounded-xl border-2 border-theme surface-card peer-checked:border-blue-500 peer-checked:bg-blue-500/10 text-center transition">
+                      <div class="text-lg">🛍️</div>
+                      <div class="text-xs font-extrabold text-main">Kirana Saman</div>
+                      <div class="text-[10px] text-mut">राशन सामान</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-xs font-extrabold text-sec">Amount Dalein (Min ₹10)</label>
+                  <button type="button" onclick="fillMaxVoucherAmount()" class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 underline">Pura Balance</button>
+                </div>
+                <input id="voucherAmountInput" type="number" min="10" inputmode="numeric" placeholder="Jaise: 10"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-theme surface-card text-main text-sm font-black outline-none focus:border-[#2874f0]" />
+              </div>
+
+              <button onclick="createShopCashbackVoucher()"
+                class="w-full py-3 rounded-xl bg-[#ffe500] hover:bg-amber-400 text-slate-950 font-black text-xs shadow-md transition active:scale-[0.98]">
+                🎟️ Generate Shop Cashback Code
+              </button>
+            </div>
+
+            <div id="generatedVouchersContainer" class="mt-3 space-y-2.5"></div>
+          </div>
+
+          <!-- Wallet Passbook Transaction History -->
+          <div class="surface-card rounded-3xl p-4 shadow-sm border">
+            <h3 class="text-sm font-black text-main mb-2">📒 Wallet Cashback Passbook</h3>
+            <div id="walletLedgerContainer" class="divide-y divide-slate-200 dark:divide-slate-800"></div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 5: ACCOUNT, SETTINGS (LANG & THEME) & A-TO-Z ORDER TRACKING -->
+        <!-- =============================================================== -->
+        <div id="viewAccount" class="hidden p-3 space-y-3">
+          <!-- Verified Customer Profile Card -->
+          <div class="surface-card rounded-3xl p-4 shadow-sm border flex items-center gap-3">
+            <div id="accAvatar" class="w-14 h-14 rounded-2xl bg-[#2874f0] text-white flex items-center justify-center text-xl font-black shrink-0">C</div>
+            <div class="flex-1 min-w-0">
+              <h2 id="accName" class="text-base font-black text-main truncate">Customer</h2>
+              <div id="accMobile" class="text-xs font-bold text-mut">+91 0000000000</div>
+              <span class="inline-block mt-1 text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 rounded-full">
+                ✓ Permanent Account (Online + Offline Sync)
+              </span>
+            </div>
+          </div>
+
+          <!-- APP SETTINGS: LANGUAGE (ENGLISH / HINDI / MARATHI) & LIGHT / DARK MODE -->
+          <div class="surface-card rounded-3xl p-4 shadow-sm border space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black text-main" data-i18n="settings_heading">⚙️ App Settings (Bhasha & Theme)</h3>
+              <span class="text-[10px] font-bold text-[#2874f0]">Saved Auto</span>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-sec mb-1.5" data-i18n="choose_lang_lbl">App Ki Bhasha Chunein (Language)</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setAppLanguage('en')" data-lang="en"
+                  class="lang-btn py-2 px-2 rounded-xl border-2 text-xs font-black transition">
+                  🇬🇧 English
+                </button>
+                <button type="button" onclick="setAppLanguage('hi')" data-lang="hi"
+                  class="lang-btn py-2 px-2 rounded-xl border-2 text-xs font-black transition">
+                  🇮🇳 हिंदी
+                </button>
+                <button type="button" onclick="setAppLanguage('mr')" data-lang="mr"
+                  class="lang-btn py-2 px-2 rounded-xl border-2 text-xs font-black transition">
+                  🚩 मराठी
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-sec mb-1.5" data-i18n="choose_theme_lbl">Display Mode (Light / Dark)</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="applyTheme('light')" id="btnThemeLight"
+                  class="py-2.5 px-3 rounded-xl border-2 text-xs font-black flex items-center justify-center gap-1.5 transition">
+                  <span>☀️</span> <span>Light Mode</span>
+                </button>
+                <button type="button" onclick="applyTheme('dark')" id="btnThemeDark"
+                  class="py-2.5 px-3 rounded-xl border-2 text-xs font-black flex items-center justify-center gap-1.5 transition">
+                  <span>🌙</span> <span>Dark Mode</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- A-to-Z 5-Step Live Orders Section (Online + Offline SMS Sync Status) -->
+          <div id="accountOrdersSection" class="surface-card rounded-3xl p-4 shadow-sm border">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <h3 class="text-sm font-black text-main">📦 Mere Kirana Orders (Online + Offline)</h3>
+                <p class="text-[11px] text-mut">Online & Offline SMS orders aur 5-step live tracking</p>
+              </div>
+            </div>
+            <div id="ordersTrackerList" class="space-y-3 mt-2"></div>
+          </div>
+
+          <!-- Legal Links -->
+          <div class="surface-card rounded-3xl overflow-hidden shadow-sm border divide-y divide-slate-200 dark:divide-slate-800 text-xs font-extrabold text-sec">
+            <button onclick="openInfoSheet('about')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-blue-500/5">
+              <span class="flex items-center gap-2.5">🏪 About Us (Mehatakheda, Kadikasa, Deori)</span><span>›</span>
+            </button>
+            <button onclick="openInfoSheet('privacy')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-blue-500/5">
+              <span class="flex items-center gap-2.5">🔒 Privacy Policy</span><span>›</span>
+            </button>
+            <button onclick="openInfoSheet('terms')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-blue-500/5">
+              <span class="flex items-center gap-2.5">📜 Terms & Conditions</span><span>›</span>
+            </button>
+            <button onclick="openInfoSheet('declaration')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-blue-500/5">
+              <span class="flex items-center gap-2.5">✅ Customer Declaration</span><span>›</span>
+            </button>
+          </div>
+
+          <div class="bg-blue-500/10 border border-blue-400/30 rounded-2xl p-3 text-[11px] text-main leading-relaxed">
+            <strong>Permanent Wallet Suraksha:</strong> Aapka account delete nahi hota. Logout ya app uninstall karke dubara wahi mobile number dalne par aapka pura wallet balance aur order history wapas aa jayega.
+          </div>
+
+          <button onclick="logoutUser()"
+            class="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-md transition active:scale-[0.98]" data-i18n="logout_btn">
+            🚪 Logout Karein
+          </button>
+        </div>
+
+      </main>
+
+      <!-- FLOATING SLIDING AI ASSISTANT BUTTON (BOTTOM-RIGHT) -->
+      <button onclick="openAiDrawer()" id="floatingAiBtn"
+        class="fixed sm:absolute bottom-[68px] right-3 z-30 flex items-center gap-1.5 bg-gradient-to-r from-[#2874f0] via-indigo-600 to-emerald-600 text-white px-3.5 py-2.5 rounded-full font-black text-xs anim-ai-glow active:scale-95 transition">
+        <span class="text-sm">✨</span>
+        <span>AI Sahayak</span>
+      </button>
+
+      <!-- FLOATING CART BAR (Appears automatically when Cart has items) -->
+      <div id="floatingCartBar" class="hidden absolute bottom-[64px] left-3 right-3 z-30">
+        <button onclick="openCartDrawer()"
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center justify-between transition active:scale-[0.99]">
+          <div class="flex items-center gap-2.5">
+            <span id="floatCartCount" class="bg-white text-emerald-800 text-xs font-black px-2 py-0.5 rounded-lg">0 Items</span>
+            <div class="text-left">
+              <div id="floatCartTotal" class="text-xs font-black leading-none">₹0</div>
+              <div id="floatCartCashback" class="text-[10px] text-emerald-100 font-semibold mt-0.5">+₹0 Coupon Cashback</div>
+            </div>
+          </div>
+          <span class="text-xs font-black flex items-center gap-1">Cart / SMS Order →</span>
+        </button>
+      </div>
+
+      <!-- BOTTOM ANIMATED NAVIGATION BAR -->
+      <nav class="surface-card border-t px-1 py-1.5 grid grid-cols-5 items-center shrink-0 z-20">
+        <button onclick="switchTab('home')" id="navBtnHome" class="flex flex-col items-center py-1 text-[#2874f0] transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span class="text-[10px] font-extrabold mt-0.5" data-i18n="nav_home">Home</span>
+        </button>
+        <button onclick="switchTab('kirana')" id="navBtnKirana" class="flex flex-col items-center py-1 text-mut transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="text-[10px] font-bold mt-0.5" data-i18n="nav_kirana">Kirana</span>
+        </button>
+        <button onclick="switchTab('csc')" id="navBtnCsc" class="flex flex-col items-center py-1 text-mut transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+          <span class="text-[10px] font-bold mt-0.5" data-i18n="nav_csc">CSC Seva</span>
+        </button>
+        <button onclick="switchTab('wallet')" id="navBtnWallet" class="flex flex-col items-center py-1 text-mut transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span class="text-[10px] font-bold mt-0.5" data-i18n="nav_wallet">Wallet</span>
+        </button>
+        <button onclick="switchTab('account')" id="navBtnAccount" class="flex flex-col items-center py-1 text-mut transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="text-[10px] font-bold mt-0.5" data-i18n="nav_account">Account</span>
+        </button>
+      </nav>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE-OUT LEFT SIDE MENU DRAWER                                   -->
+      <!-- ================================================================= -->
+      <div id="drawerBackdrop" onclick="closeSideDrawer()" class="hidden absolute inset-0 bg-black/60 z-40"></div>
+      <aside id="sideDrawer" class="absolute top-0 bottom-0 left-0 w-[295px] surface-card z-50 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between shadow-2xl border-r">
+        <div class="overflow-y-auto no-scrollbar">
+          <div class="bg-gradient-to-br from-[#2874f0] to-indigo-900 p-4 text-white">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-[#ffe500] text-blue-950 font-black text-xs flex items-center justify-center">GG</span>
+                <span class="text-sm font-black tracking-tight">GOAL GONDIA</span>
+              </div>
+              <button onclick="closeSideDrawer()" class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs font-bold">✕</button>
+            </div>
+            <div class="mt-3">
+              <div id="drawerCustName" class="text-sm font-black">Customer</div>
+              <div id="drawerCustMobile" class="text-xs text-blue-200 font-medium">+91 0000000000</div>
+            </div>
+          </div>
+
+          <div class="p-3 border-b border-theme space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-extrabold text-sec">
+              <span>🌐 Language</span>
+              <div class="flex gap-1">
+                <button onclick="setAppLanguage('en')" data-lang="en" class="lang-btn px-2 py-0.5 rounded-lg border text-[10px] font-black">EN</button>
+                <button onclick="setAppLanguage('hi')" data-lang="hi" class="lang-btn px-2 py-0.5 rounded-lg border text-[10px] font-black">हिंदी</button>
+                <button onclick="setAppLanguage('mr')" data-lang="mr" class="lang-btn px-2 py-0.5 rounded-lg border text-[10px] font-black">मराठी</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-extrabold text-sec">
+              <span>🌗 Theme Mode</span>
+              <button onclick="toggleThemeMode()" class="px-2.5 py-1 rounded-lg surface-subtle border text-[10px] font-black text-main">
+                <span class="themeIconLabel">☀️ Light</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-2.5 space-y-1 text-xs font-extrabold text-sec">
+            <button onclick="closeSideDrawer(); openOfflineSmsModal()" class="w-full text-left px-3 py-2.5 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center gap-2.5">📩 Offline SMS Order (Bina Net)</button>
+            <button onclick="closeSideDrawer(); openUpiQrModal()" class="w-full text-left px-3 py-2.5 rounded-xl bg-blue-500/10 text-[#2874f0] flex items-center gap-2.5">📲 GPay / PhonePe / UPI QR</button>
+            <button onclick="closeSideDrawer(); openAiDrawer()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-500/10 flex items-center gap-2.5">✨ GOAL GONDIA AI Sahayak</button>
+            <button onclick="drawerNavigate('account')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-500/10 flex items-center gap-2.5">👤 My Profile & Settings</button>
+            <button onclick="drawerNavigate('account', true)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-500/10 flex items-center gap-2.5">📦 My Orders (Online + Offline)</button>
+            <button onclick="drawerNavigate('csc')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-500/10 flex items-center gap-2.5">🏛️ CSC Token Status</button>
+            <button onclick="drawerNavigate('wallet')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-500/10 flex items-center gap-2.5">🎟️ Wallet & Shop Redeem Code</button>
+            <button onclick="closeSideDrawer(); shareAppOnWhatsApp()" class="w-full text-left px-3 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 flex items-center gap-2.5">📲 Share on WhatsApp</button>
+            <hr class="my-1.5 border-theme" />
+            <button onclick="closeSideDrawer(); openInfoSheet('about')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-blue-500/5 flex items-center gap-2.5">📍 About Us (Gondia - 441901)</button>
+            <button onclick="closeSideDrawer(); openInfoSheet('privacy')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-blue-500/5 flex items-center gap-2.5">🔒 Privacy Policy</button>
+            <button onclick="closeSideDrawer(); openInfoSheet('terms')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-blue-500/5 flex items-center gap-2.5">📜 Terms & Conditions</button>
+            <button onclick="closeSideDrawer(); openInfoSheet('declaration')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-blue-500/5 flex items-center gap-2.5">✅ Customer Declaration</button>
+          </div>
+        </div>
+
+        <div class="p-3 border-t border-theme">
+          <button onclick="closeSideDrawer(); logoutUser()"
+            class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-300 font-black text-xs transition">
+            🚪 Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- ================================================================= -->
+      <!-- SLIDING RIGHT-SIDE AI SAHAYAK PANEL                               -->
+      <!-- ================================================================= -->
+      <div id="aiBackdrop" onclick="closeAiDrawer()" class="hidden absolute inset-0 bg-black/60 z-50"></div>
+      <aside id="aiSlideDrawer" class="absolute top-0 bottom-0 right-0 w-[92%] max-w-[380px] surface-card z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between shadow-2xl border-l">
+        <div class="bg-gradient-to-r from-[#2874f0] via-indigo-700 to-emerald-700 p-3.5 text-white shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-2xl bg-[#ffe500] text-slate-950 flex items-center justify-center text-lg font-black shadow">✨</div>
+              <div>
+                <h3 class="text-sm font-black leading-tight">GOAL GONDIA AI Sahayak</h3>
+                <p class="text-[10px] text-blue-100">Smart Ration, Cashback & CSC Guide</p>
+              </div>
+            </div>
+            <button onclick="closeAiDrawer()" class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold">✕</button>
+          </div>
+        </div>
+
+        <div id="aiChatStream" class="flex-1 overflow-y-auto no-scrollbar p-3 space-y-2.5 text-xs"></div>
+
+        <div class="p-2.5 border-t border-theme surface-subtle shrink-0 space-y-2">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button onclick="askAiPreset('mini100')" class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold shrink-0">
+              🪙 ₹40 Chhoti Jarurat Pack
+            </button>
+            <button onclick="askAiPreset('ration500')" class="px-2.5 py-1 rounded-full bg-blue-500/15 text-[#2874f0] dark:text-blue-300 text-[10px] font-extrabold shrink-0">
+              🧺 Tea-Masala-Oil Pack
+            </button>
+            <button onclick="askAiPreset('cashback')" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold shrink-0">
+              🎟️ Best Cashback Deals
+            </button>
+            <button onclick="askAiPreset('csc')" class="px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 text-[10px] font-extrabold shrink-0">
+              🏛️ CSC Documents
+            </button>
+          </div>
+          <div class="flex gap-1.5">
+            <input id="aiUserInput" type="text" onkeydown="if(event.key==='Enter') sendAiCustomQuery()"
+              placeholder="Tata Agni, Everest, Cashback, CSC..."
+              class="flex-1 px-3 py-2 rounded-xl border border-theme surface-card text-main text-xs font-semibold outline-none focus:border-[#2874f0]" />
+            <button onclick="sendAiCustomQuery()" class="px-3.5 py-2 rounded-xl bg-[#2874f0] text-white font-black text-xs">
+              Send
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ================================================================= -->
+      <!-- MODAL 1: FLIPKART-STYLE PRODUCT DETAILS BOTTOM SHEET              -->
+      <!-- ================================================================= -->
+      <div id="productSheetBackdrop" onclick="closeProductSheet()" class="hidden absolute inset-0 bg-black/60 z-50 flex items-end">
+        <div onclick="event.stopPropagation()" class="surface-card w-full rounded-t-3xl p-4 max-h-[90%] overflow-y-auto no-scrollbar anim-sheet-up border-t">
+          <div class="flex items-center justify-between pb-2.5 border-b border-theme">
+            <span class="text-xs font-black uppercase tracking-wider text-[#2874f0]">Product & Coupon Details</span>
+            <button onclick="closeProductSheet()" class="w-7 h-7 rounded-full surface-subtle text-sec font-bold text-xs">✕</button>
+          </div>
+          <div id="productSheetContent" class="mt-3"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- MODAL 2: CART & CHECKOUT (ONLINE + OFFLINE SMS + GPAY/PHONEPE QR) -->
+      <!-- ================================================================= -->
+      <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="hidden absolute inset-0 bg-black/60 z-50 flex items-end">
+        <div onclick="event.stopPropagation()" class="surface-card w-full rounded-t-3xl p-4 max-h-[92%] overflow-y-auto no-scrollbar anim-sheet-up border-t">
+          <div class="flex items-center justify-between pb-2.5 border-b border-theme">
+            <div>
+              <h3 class="text-sm font-black text-main">Aapki Kirana Tokri & Checkout</h3>
+              <p class="text-[10px] text-mut">Online Order + Offline SMS Order + GPay/PhonePe QR</p>
+            </div>
+            <button onclick="closeCartDrawer()" class="w-7 h-7 rounded-full surface-subtle text-sec font-bold text-xs">✕</button>
+          </div>
+          <div id="cartDrawerBody" class="mt-3 space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- MODAL 3: DEDICATED GPAY / PHONEPE / PAYTM / BHIM QR PAYMENT SHEET -->
+      <!-- ================================================================= -->
+      <div id="upiQrBackdrop" onclick="closeUpiQrModal()" class="hidden absolute inset-0 bg-black/65 z-50 flex items-end">
+        <div onclick="event.stopPropagation()" class="surface-card w-full rounded-t-3xl p-4 max-h-[92%] overflow-y-auto no-scrollbar anim-sheet-up border-t">
+          <div class="flex items-center justify-between pb-2.5 border-b border-theme">
+            <span class="text-sm font-black text-main">📲 GPay • PhonePe • Paytm • BHIM QR</span>
+            <button onclick="closeUpiQrModal()" class="w-7 h-7 rounded-full surface-subtle text-sec font-bold text-xs">✕</button>
+          </div>
+          <div id="upiQrModalBody" class="mt-3"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- MODAL 4: OFFLINE SMS ORDER MODAL (WORKS WITH ZERO INTERNET)       -->
+      <!-- ================================================================= -->
+      <div id="offlineSmsBackdrop" onclick="closeOfflineSmsModal()" class="hidden absolute inset-0 bg-black/65 z-50 flex items-end">
+        <div onclick="event.stopPropagation()" class="surface-card w-full rounded-t-3xl p-4 max-h-[92%] overflow-y-auto no-scrollbar anim-sheet-up border-t">
+          <div class="flex items-center justify-between pb-2.5 border-b border-theme">
+            <div>
+              <span class="text-sm font-black text-main">📩 Offline SMS Order System</span>
+              <p class="text-[10px] text-mut">Internet band hone par bhi seedha SMS se order bhejein</p>
+            </div>
+            <button onclick="closeOfflineSmsModal()" class="w-7 h-7 rounded-full surface-subtle text-sec font-bold text-xs">✕</button>
+          </div>
+          <div id="offlineSmsBody" class="mt-3 space-y-3 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- MODAL 5: IN-APP CSC SERVICE APPLICATION MODAL                     -->
+      <!-- ================================================================= -->
+      <div id="cscSheetBackdrop" onclick="closeCscSheet()" class="hidden absolute inset-0 bg-black/60 z-50 flex items-end">
+        <div onclick="event.stopPropagation()" class="surface-card w-full rounded-t-3xl p-4 max-h-[92%] overflow-y-auto no-scrollbar anim-sheet-up border-t">
+          <div class="flex items-center justify-between pb-2.5 border-b border-theme">
+            <span class="text-xs font-black uppercase tracking-wider text-indigo-500">In-App CSC Seva Application</span>
+            <button onclick="closeCscSheet()" class="w-7 h-7 rounded-full surface-subtle text-sec font-bold text-xs">✕</button>
+          </div>
+          <div id="cscSheetContent" class="mt-3"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- MODAL 6: PARCHI PHOTO ORDER BOTTOM SHEET                          -->
+      <!-- ================================================================= -->
+      <div id="parchiSheetBackdrop" onclick="closeParchiOrderModal()" class="hidden absolute inset-0 bg-black/60 z-50 flex items-end">
+        <div onclick="event.stopPropagation()" class="surface-card w-full rounded-t-3xl p-4 max-h-[88%] overflow-y-auto no-scrollbar anim-sheet-up border-t">
+          <div class="flex items-center justify-between pb-2.5 border-b border-theme">
+            <span class="text-sm font-black text-main">📸 Parchi Photo Se Kirana Order</span>
+            <button onclick="closeParchiOrderModal()" class="w-7 h-7 rounded-full surface-subtle text-sec font-bold text-xs">✕</button>
+          </div>
+          <div class="mt-3 space-y-3 text-xs">
+            <p class="text-sec leading-relaxed">
+              Kagaz par likhi kirana list ki photo khinch kar upload karein ya saman ka naam likh dein. Online ho ya Offline, order save hokar pack ho jayega!
+            </p>
+            <div>
+              <label class="block font-extrabold text-sec mb-1">Kirana Parchi Photo Chunein</label>
+              <input id="parchiFileInput" type="file" accept="image/*"
+                class="w-full text-xs text-sec file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-[#2874f0] file:text-white" />
+            </div>
+            <div>
+              <label class="block font-extrabold text-sec mb-1">Saman Ka Note (Optional)</label>
+              <textarea id="parchiNoteInput" rows="2" placeholder="Jaise: Tata Agni 250g, Everest Haldi ₹10, 1L Fortune Oil..."
+                class="w-full p-2.5 rounded-xl border border-theme surface-subtle text-main outline-none"></textarea>
+            </div>
+            <button onclick="submitParchiOrder()"
+              class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-lg">
+              ✓ Parchi Order Bhejein
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- MODAL 7: LEGAL & ABOUT US SHEET                                   -->
+      <!-- ================================================================= -->
+      <div id="infoSheetBackdrop" onclick="closeInfoSheet()" class="hidden absolute inset-0 bg-black/60 z-50 flex items-end">
+        <div onclick="event.stopPropagation()" class="surface-card w-full rounded-t-3xl p-4 max-h-[86%] overflow-y-auto no-scrollbar anim-sheet-up border-t">
+          <div class="flex items-center justify-between pb-2.5 border-b border-theme">
+            <span id="infoSheetTitle" class="text-sm font-black text-main">Information</span>
+            <button onclick="closeInfoSheet()" class="w-7 h-7 rounded-full surface-subtle text-sec font-bold text-xs">✕</button>
+          </div>
+          <div id="infoSheetBody" class="mt-3 text-xs text-sec space-y-2.5 leading-relaxed"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE JAVASCRIPT ENGINE (OFFLINE+ONLINE + REAL ITEMS + UPI QR)     -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'goal_gondia_hybrid_v4';
+    const SHOP_SMS_NUMBER = '9422104419';
+    const SHOP_UPI_ID = 'goalgondia@upi';
+
+    // MULTI-LANGUAGE DICTIONARY (ENGLISH, HINDI, MARATHI)
+    const I18N = {
+      en: {
+        trusted_tag: 'YOUR TRUSTED VILLAGE STORE',
+        brand_sub: 'Online + Offline Kirana Store & CSC Digital Seva',
+        signup_bonus_badge: 'Get ₹5 Coupon Cashback on First Login!',
+        login_title: 'Login with Mobile Number',
+        login_desc: 'Your account & cashback stay permanently safe. Works both Online & via Offline SMS without internet.',
+        mobile_label: '10-Digit Mobile Number *',
+        name_label: 'Your Full Name (for ₹5 Bonus) *',
+        btn_send_otp: 'Send OTP & Continue →',
+        btn_verify_otp: '✓ Verify & Open GOAL GONDIA',
+        csc_heading: 'GOAL GONDIA CSC Seva Kendra',
+        csc_sub: 'No external links — apply inside app & get instant token!',
+        settings_heading: '⚙️ App Settings (Language & Theme)',
+        choose_lang_lbl: 'Select App Language',
+        choose_theme_lbl: 'Display Mode (Light / Dark)',
+        logout_btn: '🚪 Logout',
+        nav_home: 'Home',
+        nav_kirana: 'Kirana',
+        nav_csc: 'CSC Seva',
+        nav_wallet: 'Wallet',
+        nav_account: 'Account'
+      },
+      hi: {
+        trusted_tag: 'अपनी भरोसेमंद दुकान',
+        brand_sub: 'ऑनलाइन + ऑफलाइन किराना स्टोर और CSC डिजिटल सेवा',
+        signup_bonus_badge: 'पहली बार लॉगिन पर ₹5 कूपन कैशबैक!',
+        login_title: 'मोबाइल नंबर से लॉगिन करें',
+        login_desc: 'आपका अकाउंट हमेशा सुरक्षित रहता है। इंटरनेट न हो तब भी ऑफलाइन SMS से ऑर्डर और कैशबैक चलता है।',
+        mobile_label: '10-अंकों का मोबाइल नंबर *',
+        name_label: 'आपका पूरा नाम (₹5 बोनस के लिए) *',
+        btn_send_otp: 'OTP भेजें और आगे बढ़ें →',
+        btn_verify_otp: '✓ वेरीफाई करें और ऐप खोलें',
+        csc_heading: 'GOAL GONDIA CSC सेवा केंद्र',
+        csc_sub: 'बिना किसी बाहरी लिंक के सीधे ऐप में फॉर्म भरें और टोकन पाएं!',
+        settings_heading: '⚙️ ऐप सेटिंग्स (भाषा और थीम)',
+        choose_lang_lbl: 'ऐप की भाषा चुनें (Language)',
+        choose_theme_lbl: 'डिस्प्ले मोड (Light / Dark)',
+        logout_btn: '🚪 लॉगआउट करें',
+        nav_home: 'होम',
+        nav_kirana: 'किराना',
+        nav_csc: 'CSC सेवा',
+        nav_wallet: 'वॉलेट',
+        nav_account: 'अकाउंट'
+      },
+      mr: {
+        trusted_tag: 'तुमचे हक्काचे विश्वासू दुकान',
+        brand_sub: 'ऑनलाईन + ऑफलाईन किराणा स्टोअर आणि CSC डिजिटल सेवा',
+        signup_bonus_badge: 'पहिल्या लॉगिनवर ₹5 कूपन कॅशबॅक!',
+        login_title: 'मोबाईल नंबरने लॉगिन करा',
+        login_desc: 'तुमचे खाते कायम सुरक्षित राहते. इंटरनेट नसतानाही ऑफलाईन SMS द्वारे ऑर्डर आणि कॅशबॅक चालते.',
+        mobile_label: '10-अंकी मोबाईल नंबर *',
+        name_label: 'तुमचे पूर्ण नाव (₹5 बोनससाठी) *',
+        btn_send_otp: 'OTP पाठवा आणि पुढे जा →',
+        btn_verify_otp: '✓ व्हेरिफाय करा आणि ॲप उघडा',
+        csc_heading: 'GOAL GONDIA CSC सेवा केंद्र',
+        csc_sub: 'कोणत्याही बाहेरील लिंकशिवाय थेट ॲपमध्ये फॉर्म भरा आणि टोकन मिळवा!',
+        settings_heading: '⚙️ ॲप सेटिंग्ज (भाषा आणि थीम)',
+        choose_lang_lbl: 'ॲपची भाषा निवडा (Language)',
+        choose_theme_lbl: 'डिस्प्ले मोड (Light / Dark)',
+        logout_btn: '🚪 लॉगआउट करा',
+        nav_home: 'होम',
+        nav_kirana: 'किराणा',
+        nav_csc: 'CSC सेवा',
+        nav_wallet: 'वॉलेट',
+        nav_account: 'खाते'
+      }
+    };
+
+    // CATEGORY DEFINITIONS WITH DEDICATED PROMO BANNERS
+    const CATEGORIES = [
+      {
+        id: 'mini',
+        title: '🪙 ₹5 se ₹20 Chhoti Jarurat (Daily Mini Packs)',
+        bannerGradient: 'from-amber-500 via-orange-500 to-red-500',
+        bannerBadge: 'CHHOTI JARURAT • ₹5 - ₹20',
+        bannerHeadline: '₹5 Parle-G, ₹5 Everest Masala, ₹10 Tata Agni & ₹10 Sabun!',
+        bannerSub: 'Rozmarra ki chhoti zarurat ka har pack ab ghar baithe mangwayein.',
+        bannerIcon: '🪙'
+      },
+      {
+        id: 'tea',
+        title: '🫖 Chai Patti Special (Tata Tea Agni & Red Label)',
+        bannerGradient: 'from-red-700 via-rose-600 to-amber-600',
+        bannerBadge: 'KADAK CHAI • COUPON CASHBACK',
+        bannerHeadline: 'Tata Tea Agni ₹10 se ₹130 Tak — Har Pack Par Cashback!',
+        bannerSub: 'Joshila swad aur taza patti seedha Mehatakheda dukan se.',
+        bannerIcon: '🫖'
+      },
+      {
+        id: 'masala',
+        title: '🌶️ Everest Masala Store (₹5 Pouch se 200g Pack)',
+        bannerGradient: 'from-orange-600 via-red-600 to-rose-700',
+        bannerBadge: 'TASTE ME BEST • EVEREST',
+        bannerHeadline: 'Everest Tikhalal, Haldi & Garam Masala — ₹5 se ₹92 Tak!',
+        bannerSub: 'Shudh masale aur coupon cashback rate ke saath.',
+        bannerIcon: '🌶️'
+      },
+      {
+        id: 'soap',
+        title: '🧼 Darjan Sabun & Safai (12 Pcs Wholesale Rate)',
+        bannerGradient: 'from-[#2874f0] via-blue-700 to-indigo-800',
+        bannerBadge: 'DARJAN WHOLESALE DEAL',
+        bannerHeadline: '1 Darjan (12 Sabun) Lene Par Seedha Wholesale Rate!',
+        bannerSub: 'Lux, Lifebuoy, Dettol, Santoor aur Rin Bar 12 pcs par bachat.',
+        bannerIcon: '🧼'
+      },
+      {
+        id: 'oil',
+        title: '🛢️ Refined Cooking Oil (Coupon Cashback Pack)',
+        bannerGradient: 'from-emerald-700 via-teal-600 to-emerald-600',
+        bannerBadge: 'OIL COUPON CASHBACK',
+        bannerHeadline: 'Fortune, Gemini & Saffola Oil Par ₹3 se ₹7 Cashback!',
+        bannerSub: '500ml chhota pouch (₹72) aur 1L pouch (₹136–₹164) dono available.',
+        bannerIcon: '🛢️'
+      },
+      {
+        id: 'ration',
+        title: '🌾 Atta, Dal, Chawal & Daily Ration (Under ₹200)',
+        bannerGradient: 'from-yellow-700 via-amber-700 to-orange-700',
+        bannerBadge: 'GHAR KA SHUDH RATION',
+        bannerHeadline: 'Chakki Atta, Toor Dal, Shakkar & Tata Salt — Sahi Wazan!',
+        bannerSub: 'Sabhi zaroori ration ₹28 se ₹152 tak best gaon rate par.',
+        bannerIcon: '🌾'
+      }
+    ];
+
+    // CUSTOM SVG PRODUCT ARTWORK GENERATOR (WORKS 100% OFFLINE WITH REAL PACK LOGOS)
+    function getProductArtSvg(artType) {
+      const arts = {
+        agni: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="16" y="6" width="48" height="52" rx="8" fill="#dc2626"/>
+          <rect x="20" y="10" width="40" height="16" rx="4" fill="#ffe500"/>
+          <text x="40" y="21" text-anchor="middle" font-size="8" font-weight="900" fill="#1e3a8a">TATA TEA</text>
+          <text x="40" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">AGNI</text>
+          <text x="40" y="51" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fde047">STRONG LEAF</text>
+        </svg>`,
+        redlabel: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="16" y="6" width="48" height="52" rx="8" fill="#b91c1c"/>
+          <circle cx="40" cy="24" r="11" fill="#facc15"/>
+          <text x="40" y="27" text-anchor="middle" font-size="7" font-weight="900" fill="#991b1b">RED</text>
+          <text x="40" y="45" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">LABEL TEA</text>
+        </svg>`,
+        everest_red: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="15" y="6" width="50" height="52" rx="8" fill="#ef4444"/>
+          <polygon points="40,11 54,24 26,24" fill="#ffffff"/>
+          <rect x="20" y="24" width="40" height="12" rx="3" fill="#ffe500"/>
+          <text x="40" y="33" text-anchor="middle" font-size="7.5" font-weight="900" fill="#b91c1c">EVEREST</text>
+          <text x="40" y="48" text-anchor="middle" font-size="7.5" font-weight="900" fill="#ffffff">TIKHALAL</text>
+        </svg>`,
+        everest_haldi: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="15" y="6" width="50" height="52" rx="8" fill="#f59e0b"/>
+          <rect x="20" y="13" width="40" height="12" rx="3" fill="#dc2626"/>
+          <text x="40" y="22" text-anchor="middle" font-size="7.5" font-weight="900" fill="#ffffff">EVEREST</text>
+          <text x="40" y="40" text-anchor="middle" font-size="9.5" font-weight="900" fill="#451a03">HALDI</text>
+          <text x="40" y="50" text-anchor="middle" font-size="6.5" font-weight="800" fill="#78350f">TURMERIC</text>
+        </svg>`,
+        everest_garam: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="15" y="6" width="50" height="52" rx="8" fill="#7c2d12"/>
+          <rect x="20" y="13" width="40" height="12" rx="3" fill="#ffe500"/>
+          <text x="40" y="22" text-anchor="middle" font-size="7.5" font-weight="900" fill="#991b1b">EVEREST</text>
+          <text x="40" y="39" text-anchor="middle" font-size="8" font-weight="900" fill="#fde68a">GARAM</text>
+          <text x="40" y="49" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">MASALA</text>
+        </svg>`,
+        parleg: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="10" y="12" width="60" height="40" rx="7" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+          <rect x="16" y="18" width="48" height="14" rx="3" fill="#dc2626"/>
+          <text x="40" y="28" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">PARLE-G</text>
+          <text x="40" y="44" text-anchor="middle" font-size="7" font-weight="900" fill="#713f12">GLUCO BISCUIT</text>
+        </svg>`,
+        shampoo: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="16" y="8" width="48" height="48" rx="8" fill="#0284c7"/>
+          <line x1="40" y1="8" x2="40" y2="56" stroke="#bae6fd" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <text x="28" y="34" text-anchor="middle" font-size="7" font-weight="900" fill="#ffffff">CLINIC</text>
+          <text x="52" y="34" text-anchor="middle" font-size="7" font-weight="900" fill="#ffe500">PLUS+</text>
+        </svg>`,
+        oil_fortune: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <path d="M22 8 H58 L62 56 H18 Z" fill="#f59e0b"/>
+          <circle cx="40" cy="27" r="9" fill="#fde047"/>
+          <text x="40" y="30" text-anchor="middle" font-size="6.5" font-weight="900" fill="#92400e">SUN</text>
+          <text x="40" y="47" text-anchor="middle" font-size="8" font-weight="900" fill="#ffffff">FORTUNE</text>
+        </svg>`,
+        oil_saffola: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <path d="M22 8 H58 L62 56 H18 Z" fill="#eab308"/>
+          <text x="40" y="30" text-anchor="middle" font-size="8.5" font-weight="900" fill="#1e3a8a">SAFFOLA</text>
+          <text x="40" y="44" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">GOLD 1L</text>
+        </svg>`,
+        soap_lux: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="12" y="14" width="56" height="36" rx="12" fill="#ec4899"/>
+          <text x="40" y="36" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">LUX</text>
+        </svg>`,
+        soap_lifebuoy: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="12" y="14" width="56" height="36" rx="12" fill="#dc2626"/>
+          <text x="40" y="35" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">LIFEBUOY</text>
+        </svg>`,
+        soap_dettol: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="12" y="14" width="56" height="36" rx="12" fill="#059669"/>
+          <text x="40" y="36" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">DETTOL</text>
+        </svg>`,
+        soap_santoor: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="12" y="14" width="56" height="36" rx="12" fill="#ea580c"/>
+          <text x="40" y="36" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fef08a">SANTOOR</text>
+        </svg>`,
+        soap_rin: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="10" y="15" width="60" height="34" rx="8" fill="#1d4ed8"/>
+          <text x="40" y="37" text-anchor="middle" font-size="13" font-weight="900" fill="#ffe500">RIN</text>
+        </svg>`,
+        colgate: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="10" y="18" width="60" height="28" rx="6" fill="#dc2626"/>
+          <text x="40" y="36" text-anchor="middle" font-size="10" font-weight="900" fill="#ffffff">Colgate</text>
+        </svg>`,
+        maggi: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="14" y="10" width="52" height="44" rx="8" fill="#facc15"/>
+          <ellipse cx="40" cy="32" rx="20" ry="11" fill="#dc2626"/>
+          <text x="40" y="35" text-anchor="middle" font-size="9" font-weight="900" fill="#ffe500">Maggi</text>
+        </svg>`,
+        atta: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="16" y="6" width="48" height="52" rx="8" fill="#b45309"/>
+          <text x="40" y="29" text-anchor="middle" font-size="8" font-weight="900" fill="#fde68a">CHAKKI</text>
+          <text x="40" y="43" text-anchor="middle" font-size="10" font-weight="900" fill="#ffffff">ATTA</text>
+        </svg>`,
+        dal: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="16" y="6" width="48" height="52" rx="8" fill="#d97706"/>
+          <circle cx="40" cy="26" r="10" fill="#fef08a"/>
+          <text x="40" y="47" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">TOOR DAL</text>
+        </svg>`,
+        salt: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="18" y="6" width="44" height="52" rx="8" fill="#1e40af"/>
+          <text x="40" y="30" text-anchor="middle" font-size="8" font-weight="900" fill="#ffe500">TATA</text>
+          <text x="40" y="43" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">SALT</text>
+        </svg>`,
+        sugar: `<svg viewBox="0 0 80 64" class="w-16 h-13 drop-shadow">
+          <rect x="18" y="6" width="44" height="52" rx="8" fill="#0284c7"/>
+          <text x="40" y="35" text-anchor="middle" font-size="9" font-weight="900" fill="#ffffff">SHAKKAR</text>
+        </svg>`
+      };
+      return arts[artType] || arts.atta;
+    }
+
+    // 1. REAL KIRANA CATALOG FROM ₹5 TO ₹200
+    const KIRANA_PRODUCTS = [
+      // CATEGORY 1: ₹5 SE ₹20 CHHOTI JARURAT
+      {
+        id: 'mini_parleg_5',
+        name: 'Parle-G Original Gluco Biscuit Pack (₹5 Wala)',
+        category: 'mini',
+        unit: '1 Pack (₹5)',
+        mrp: 5,
+        price: 5,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 0,
+        couponTag: '',
+        art: 'parleg',
+        bg: 'from-yellow-100 to-amber-50',
+        highlights: ['Chhoti jarurat ₹5 wala asli Parle-G pack', 'Chai ke saath sabka pasandida', 'Fresh crunchy stock']
+      },
+      {
+        id: 'mini_everest_garam_5',
+        name: 'Everest Garam Masala Chhota Pouch (₹5 Wala)',
+        category: 'mini',
+        unit: '1 Pouch (₹5)',
+        mrp: 5,
+        price: 5,
+        rating: '4.8',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 0,
+        couponTag: '',
+        art: 'everest_garam',
+        bg: 'from-amber-100 to-orange-50',
+        highlights: ['Ek time ki sabzi ke liye ₹5 Everest Garam Masala', 'Taaza khushbu aur swad', 'Har ghar ki chhoti jarurat']
+      },
+      {
+        id: 'mini_shampoo_5',
+        name: 'Clinic Plus Strong & Long Shampoo (5 Sachet Strip)',
+        category: 'mini',
+        unit: '5 Pouches (₹5)',
+        mrp: 5,
+        price: 5,
+        rating: '4.7',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 0,
+        couponTag: '',
+        art: 'shampoo',
+        bg: 'from-sky-100 to-blue-50',
+        highlights: ['₹1 wale 5 shampoo pouch sirf ₹5 me', 'Daily hair wash chhoti jarurat', 'Original Hindustan Unilever pack']
+      },
+      {
+        id: 'mini_agni_10',
+        name: 'Tata Tea Agni Chhota Pack (₹10 Wala)',
+        category: 'mini',
+        unit: '1 Pouch (₹10)',
+        mrp: 10,
+        price: 10,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 1,
+        couponTag: 'COUPON ₹1',
+        art: 'agni',
+        bg: 'from-red-100 to-amber-50',
+        highlights: ['₹10 wala asli Tata Tea Agni pouch', 'Har pouch par ₹1 wallet cashback', 'Kadak joshili chai']
+      },
+      {
+        id: 'mini_everest_haldi_10',
+        name: 'Everest Haldi / Turmeric Powder Pouch (₹10 Wala)',
+        category: 'mini',
+        unit: '1 Pouch (₹10)',
+        mrp: 10,
+        price: 10,
+        rating: '4.8',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 1,
+        couponTag: 'COUPON ₹1',
+        art: 'everest_haldi',
+        bg: 'from-yellow-100 to-amber-50',
+        highlights: ['₹10 wala Everest Haldi powder pouch', 'Har pouch par ₹1 cashback', 'Shudh rang aur swad']
+      },
+      {
+        id: 'mini_everest_mirchi_10',
+        name: 'Everest Tikhalal Chilli Powder Pouch (₹10 Wala)',
+        category: 'mini',
+        unit: '1 Pouch (₹10)',
+        mrp: 10,
+        price: 10,
+        rating: '4.8',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 1,
+        couponTag: 'COUPON ₹1',
+        art: 'everest_red',
+        bg: 'from-red-100 to-orange-50',
+        highlights: ['₹10 wala Everest Tikhalal mirchi pouch', 'Har pouch par ₹1 cashback', 'Teekha aur laal rang']
+      },
+      {
+        id: 'mini_lifebuoy_10',
+        name: 'Lifebuoy Care Chhota Bathing Soap (₹10 Wala)',
+        category: 'mini',
+        unit: '1 Bar (₹10)',
+        mrp: 10,
+        price: 10,
+        rating: '4.8',
+        darjanQty: 12,
+        darjanPrice: 9,
+        cashback: 0,
+        couponTag: '',
+        art: 'soap_lifebuoy',
+        bg: 'from-rose-100 to-red-50',
+        highlights: ['₹10 wala chhota Lifebuoy sabun', '12 pcs (1 Darjan) lene par ₹9/pc (₹108 me 12)', 'Daily handwash & bath']
+      },
+      {
+        id: 'mini_rin_10',
+        name: 'Rin Detergent Bar Chhota (₹10 Wala)',
+        category: 'mini',
+        unit: '1 Bar (₹10)',
+        mrp: 10,
+        price: 10,
+        rating: '4.7',
+        darjanQty: 12,
+        darjanPrice: 8.75,
+        cashback: 0,
+        couponTag: '',
+        art: 'soap_rin',
+        bg: 'from-blue-100 to-sky-50',
+        highlights: ['₹10 wala Rin kapde dhone ka sabun', '12 pcs (1 Darjan) ₹105 me wholesale rate', 'Chamakdar safai']
+      },
+      {
+        id: 'mini_colgate_10',
+        name: 'Colgate Strong Teeth Mini Pack (₹10 Wala)',
+        category: 'mini',
+        unit: '1 Tube (₹10)',
+        mrp: 10,
+        price: 10,
+        rating: '4.8',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 0,
+        couponTag: '',
+        art: 'colgate',
+        bg: 'from-red-100 to-pink-50',
+        highlights: ['₹10 wala chhota Colgate toothpaste', 'Safar aur rozana ke liye best', '100% original pack']
+      },
+      {
+        id: 'mini_maggi_14',
+        name: 'Maggi 2-Minute Masala Noodles (₹14 Pack)',
+        category: 'mini',
+        unit: '70g Pack',
+        mrp: 14,
+        price: 14,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 0,
+        couponTag: '',
+        art: 'maggi',
+        bg: 'from-yellow-100 to-amber-50',
+        highlights: ['Bachhon ki pasandida ₹14 wali Maggi', '2 minute me taiyar', 'Fresh stock']
+      },
+
+      // CATEGORY 2: CHAI PATTI (TATA TEA AGNI & RED LABEL)
+      {
+        id: 'tea_agni_100g',
+        name: 'Tata Tea Agni Strong Leaf Tea (100g Pack)',
+        category: 'tea',
+        unit: '100g Pack',
+        mrp: 32,
+        price: 30,
+        rating: '4.8',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 2,
+        couponTag: 'COUPON ₹2',
+        art: 'agni',
+        bg: 'from-red-100 to-amber-50',
+        highlights: ['Tata Tea Agni 100g pack par ₹2 coupon cashback', 'Joshila swad aur kadak rang', 'Mehatakheda store fresh stock']
+      },
+      {
+        id: 'tea_agni_250g',
+        name: 'Tata Tea Agni Kadak Chai Patti (250g Pack)',
+        category: 'tea',
+        unit: '250g Pack',
+        mrp: 75,
+        price: 68,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 4,
+        couponTag: 'COUPON ₹4',
+        art: 'agni',
+        bg: 'from-red-100 to-orange-50',
+        highlights: ['Tata Tea Agni 250g par ₹4 coupon cashback', 'Gaon ki sabse pasandida kadak chai', 'MRP ₹75 se seedhi chhoot']
+      },
+      {
+        id: 'tea_agni_500g',
+        name: 'Tata Tea Agni Family Saver Pack (500g)',
+        category: 'tea',
+        unit: '500g Pack',
+        mrp: 145,
+        price: 130,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 6,
+        couponTag: 'COUPON ₹6',
+        art: 'agni',
+        bg: 'from-amber-100 to-red-50',
+        highlights: ['Tata Tea Agni 500g pack par ₹6 coupon cashback', 'Poore mahine ki bachat', 'Sealed fresh aroma pack']
+      },
+      {
+        id: 'tea_redlabel_250g',
+        name: 'Brooke Bond Red Label Tea (250g Pack)',
+        category: 'tea',
+        unit: '250g Pack',
+        mrp: 145,
+        price: 135,
+        rating: '4.8',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 5,
+        couponTag: 'COUPON ₹5',
+        art: 'redlabel',
+        bg: 'from-rose-100 to-red-50',
+        highlights: ['Red Label 250g par ₹5 coupon cashback', 'Swad aur sehat ka bharosa', 'Fresh stock']
+      },
+
+      // CATEGORY 3: EVEREST MASALA STORE
+      {
+        id: 'mas_everest_mirchi_100g',
+        name: 'Everest Tikhalal Chilli Powder (100g Pack)',
+        category: 'masala',
+        unit: '100g Box',
+        mrp: 52,
+        price: 48,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 2,
+        couponTag: 'COUPON ₹2',
+        art: 'everest_red',
+        bg: 'from-red-100 to-orange-50',
+        highlights: ['Everest Tikhalal 100g par ₹2 coupon cashback', 'Shudh lal mirch powder', 'Taste me best']
+      },
+      {
+        id: 'mas_everest_mirchi_200g',
+        name: 'Everest Tikhalal Chilli Powder (200g Pack)',
+        category: 'masala',
+        unit: '200g Pack',
+        mrp: 102,
+        price: 92,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 4,
+        couponTag: 'COUPON ₹4',
+        art: 'everest_red',
+        bg: 'from-orange-100 to-red-50',
+        highlights: ['Everest Tikhalal 200g par ₹4 coupon cashback', 'Bada family bachat pack', '100% pure Everest quality']
+      },
+      {
+        id: 'mas_everest_haldi_100g',
+        name: 'Everest Turmeric / Haldi Powder (100g Pack)',
+        category: 'masala',
+        unit: '100g Box',
+        mrp: 40,
+        price: 36,
+        rating: '4.8',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 2,
+        couponTag: 'COUPON ₹2',
+        art: 'everest_haldi',
+        bg: 'from-yellow-100 to-amber-50',
+        highlights: ['Everest Haldi 100g par ₹2 coupon cashback', 'Natural golden colour & aroma', 'Fresh stock']
+      },
+      {
+        id: 'mas_everest_garam_50g',
+        name: 'Everest Garam Masala Box (50g Pack)',
+        category: 'masala',
+        unit: '50g Box',
+        mrp: 50,
+        price: 46,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 2,
+        couponTag: 'COUPON ₹2',
+        art: 'everest_garam',
+        bg: 'from-amber-100 to-orange-50',
+        highlights: ['Everest Garam Masala 50g par ₹2 coupon cashback', 'Har sabzi aur dal me lajawab swad', 'Sealed box']
+      },
+
+      // CATEGORY 4: DARJAN SABUN & SAFAI (12 PCS WHOLESALE)
+      {
+        id: 'soap_santoor',
+        name: 'Santoor Sandal & Turmeric Soap (100g)',
+        category: 'soap',
+        unit: '100g Bar',
+        mrp: 38,
+        price: 35,
+        rating: '4.8',
+        darjanQty: 12,
+        darjanPrice: 30,
+        cashback: 0,
+        couponTag: '',
+        art: 'soap_santoor',
+        bg: 'from-orange-100 to-amber-50',
+        highlights: ['1-11 pcs: ₹35/pc retail rate', '1 Darjan (12 pcs) ₹30/pc wholesale rate (₹60 bachat!)', 'Chandan aur Haldi']
+      },
+      {
+        id: 'soap_lifebuoy',
+        name: 'Lifebuoy Total 10 Germ Protection Soap (125g)',
+        category: 'soap',
+        unit: '125g Bar',
+        mrp: 38,
+        price: 36,
+        rating: '4.8',
+        darjanQty: 12,
+        darjanPrice: 31,
+        cashback: 0,
+        couponTag: '',
+        art: 'soap_lifebuoy',
+        bg: 'from-rose-100 to-red-50',
+        highlights: ['1-11 pcs: ₹36/pc retail rate', '1 Darjan (12 pcs) ₹31/pc wholesale rate (₹60 bachat!)', '99.9% germ protection']
+      },
+      {
+        id: 'soap_lux',
+        name: 'Lux International Creamy Bathing Soap (100g)',
+        category: 'soap',
+        unit: '100g Bar',
+        mrp: 40,
+        price: 38,
+        rating: '4.7',
+        darjanQty: 12,
+        darjanPrice: 32,
+        cashback: 0,
+        couponTag: '',
+        art: 'soap_lux',
+        bg: 'from-pink-100 to-rose-50',
+        highlights: ['1-11 pcs: ₹38/pc retail rate', '1 Darjan (12 pcs) ₹32/pc wholesale rate (₹72 bachat!)', 'Soft glowing skin']
+      },
+      {
+        id: 'soap_dettol',
+        name: 'Dettol Original Antibacterial Soap (125g)',
+        category: 'soap',
+        unit: '125g Bar',
+        mrp: 48,
+        price: 45,
+        rating: '4.9',
+        darjanQty: 12,
+        darjanPrice: 39,
+        cashback: 0,
+        couponTag: '',
+        art: 'soap_dettol',
+        bg: 'from-emerald-100 to-teal-50',
+        highlights: ['1-11 pcs: ₹45/pc retail rate', '1 Darjan (12 pcs) ₹39/pc wholesale rate (₹72 bachat!)', 'Family hygiene']
+      },
+
+      // CATEGORY 5: REFINED OIL (COUPON CASHBACK)
+      {
+        id: 'oil_fortune_500ml',
+        name: 'Fortune Sunlite Refined Oil Chhota Pack (500ml)',
+        category: 'oil',
+        unit: '500 ml Pouch',
+        mrp: 80,
+        price: 72,
+        rating: '4.8',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 3,
+        couponTag: 'COUPON ₹3',
+        art: 'oil_fortune',
+        bg: 'from-amber-100 to-yellow-50',
+        highlights: ['500ml chhota pouch par ₹3 coupon cashback', 'Budget friendly pack', 'Fresh stock']
+      },
+      {
+        id: 'oil_fortune_1l',
+        name: 'Fortune Sunlite Refined Sunflower Oil (1L Pouch)',
+        category: 'oil',
+        unit: '1 Litre Pouch',
+        mrp: 155,
+        price: 136,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 5,
+        couponTag: 'COUPON ₹5',
+        art: 'oil_fortune',
+        bg: 'from-yellow-100 to-amber-50',
+        highlights: ['Har 1L pouch par ₹5 coupon cashback rate', 'Light & healthy cooking oil', 'Original sealed pouch']
+      },
+      {
+        id: 'oil_saffola_1l',
+        name: 'Saffola Gold Pro Healthy Lifestyle Oil (1L)',
+        category: 'oil',
+        unit: '1 Litre Pouch',
+        mrp: 185,
+        price: 164,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 7,
+        couponTag: 'COUPON ₹7',
+        art: 'oil_saffola',
+        bg: 'from-amber-100 to-orange-50',
+        highlights: ['Har 1L pouch par ₹7 coupon cashback rate', 'Heart healthy dual seed oil', 'Under ₹200 best deal']
+      },
+
+      // CATEGORY 6: ATTA, DAL, CHAWAL & RATION (UNDER ₹200)
+      {
+        id: 'rat_salt_1kg',
+        name: 'Tata Salt Iodized Namak (1kg Pack)',
+        category: 'ration',
+        unit: '1 kg Pack',
+        mrp: 30,
+        price: 28,
+        rating: '4.9',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 1,
+        couponTag: 'COUPON ₹1',
+        art: 'salt',
+        bg: 'from-blue-100 to-indigo-50',
+        highlights: ['Desh ka namak Tata Salt 1kg', '₹1 coupon cashback', 'Sahi wazan']
+      },
+      {
+        id: 'rat_sugar_1kg',
+        name: 'Refined White Crystal Sugar / Shakkar (1kg)',
+        category: 'ration',
+        unit: '1 kg Pack',
+        mrp: 48,
+        price: 43,
+        rating: '4.7',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 0,
+        couponTag: '',
+        art: 'sugar',
+        bg: 'from-sky-100 to-blue-50',
+        highlights: ['Saaf aur chamakdar dane', 'Chai aur mithai ke liye best', 'Sahi wazan ki guarantee']
+      },
+      {
+        id: 'rat_atta_2kg',
+        name: 'Aashirvaad Shudh Chakki Atta (2kg Pack)',
+        category: 'ration',
+        unit: '2 kg Pack',
+        mrp: 118,
+        price: 105,
+        rating: '4.8',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 3,
+        couponTag: 'COUPON ₹3',
+        art: 'atta',
+        bg: 'from-amber-100 to-orange-50',
+        highlights: ['2kg pack par ₹3 coupon cashback', '100% MP Sharbati gehu', 'Naram aur phuli rotion ke liye']
+      },
+      {
+        id: 'rat_toor_dal_1kg',
+        name: 'Premium Unpolished Toor / Arhar Dal (1kg)',
+        category: 'ration',
+        unit: '1 kg Pack',
+        mrp: 175,
+        price: 152,
+        rating: '4.8',
+        darjanQty: null,
+        darjanPrice: null,
+        cashback: 4,
+        couponTag: 'COUPON ₹4',
+        art: 'dal',
+        bg: 'from-yellow-100 to-amber-50',
+        highlights: ['1kg Toor Dal par ₹4 coupon cashback', 'Bina polish ki shudh dal', 'Jaldi galne wali swadisht dal']
+      }
+    ];
+
+    // PROMO COUPONS
+    const PROMO_COUPONS = {
+      'AGNI5': { code: 'AGNI5', bonus: 5, minOrder: 80, label: '₹80+ Order Par +₹5 Extra Cashback' },
+      'OIL5PLUS': { code: 'OIL5PLUS', bonus: 5, minOrder: 100, label: '₹100+ Order Par +₹5 Bonus Cashback' },
+      'GONDIA10': { code: 'GONDIA10', bonus: 10, minOrder: 200, label: '₹200+ Order Par +₹10 Extra Cashback' }
+    };
+
+    // IN-APP CSC DIGITAL SEVA SERVICES (ZERO EXTERNAL LINKS)
+    const CSC_SERVICES = [
+      { id: 'csc_income', title: 'Income Certificate (Utpanna Dakhla)', fee: '₹50', eta: '3-5 Din', icon: '📄', docs: 'Aadhaar Card, Ration Card, Talathi Ahwal' },
+      { id: 'csc_caste', title: 'Caste Certificate (Jati Dakhla)', fee: '₹70', eta: '5-7 Din', icon: '🪪', docs: 'Aadhaar, School TC, Father/Relative Caste Proof' },
+      { id: 'csc_domicile', title: 'Domicile / Nationality Certificate', fee: '₹60', eta: '4-6 Din', icon: '🏠', docs: 'Aadhaar Card, Ration Card, Residence Proof' },
+      { id: 'csc_712', title: 'Digital 7/12 Utara & 8A Satbara', fee: '₹20', eta: 'Same Day', icon: '🌱', docs: 'Gat Number / Survey Number & Mauza Name' },
+      { id: 'csc_pan', title: 'New / Correction PAN Card', fee: '₹120', eta: '7-10 Din', icon: '💳', docs: 'Aadhaar Card, 2 Photo, Signature' },
+      { id: 'csc_ayushman', title: 'Ayushman Bharat Golden Card (5 Lakh)', fee: '₹30', eta: 'Same Day', icon: '🏥', docs: 'Aadhaar Card & Ration Card Number' },
+      { id: 'csc_pmkisan', title: 'PM Kisan e-KYC & Land Seeding', fee: '₹30', eta: 'Instant', icon: '🚜', docs: 'Aadhaar Linked Mobile & PM Kisan Reg No.' },
+      { id: 'csc_bijli', title: 'Mahavitaran Bijli Bill Payment', fee: 'Zero Extra', eta: 'Instant Receipt', icon: '⚡', docs: '12-Digit Consumer Number' }
+    ];
+
+    const ORDER_FIVE_STEPS = [
+      'Order Placed (Online / SMS)',
+      'Shop Confirmed & Packing',
+      'Out for Delivery',
+      'Delivered',
+      'Coupon Cashback Credited'
+    ];
+
+    // RUNTIME STATE
+    let activeTab = 'home';
+    let selectedCategory = 'all';
+    let currentSearch = '';
+    let shoppingCart = [];
+    let appliedCouponCode = null;
+    let topSlideIndex = 0;
+    let midSlideIndex = 0;
+    let generatedOtp = '4419';
+    let currentLang = 'en';
+    let currentTheme = 'light';
+    let isNetworkOnline = navigator.onLine !== false;
+
+    // STORAGE HELPERS
+    function loadDatabase() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const freshDB = {
+        activeMobile: null,
+        lang: 'en',
+        theme: 'light',
+        accounts: {
+          '9422104419': {
+            mobile: '9422104419',
+            name: 'Suresh Bisen',
+            walletId: 'GG-4419',
+            walletBalance: 15,
+            totalEarned: 15,
+            createdAt: '12 Oct 2026',
+            ledger: [
+              { id: 'TX-101', type: 'credit', amount: 5, title: '🎁 Welcome Registration Bonus', time: '12 Oct 2026' },
+              { id: 'TX-102', type: 'credit', amount: 10, title: '🎟️ Tata Agni & Fortune Oil Coupon Cashback', time: '04 Dec 2026' }
+            ],
+            vouchers: [],
+            orders: [
+              {
+                id: 'ORD-441901',
+                itemsText: '1x Tata Tea Agni (250g), 1x Everest Haldi (100g), 1x Fortune Oil (1L)',
+                netPaid: 240,
+                walletUsed: 0,
+                cashbackEarn: 11,
+                cashbackDone: false,
+                orderChannel: 'Online App Order',
+                synced: true,
+                paymentMethod: 'Cash on Delivery (COD)',
+                address: 'Mehatakheda, Post Kadikasa, Ta. Deori - 441901',
+                step: 1,
+                createdAt: 'Today, 1:30 PM'
+              }
+            ],
+            cscTokens: [
+              {
+                token: 'CSC-GG-4192',
+                serviceTitle: 'Digital 7/12 Utara & 8A Satbara',
+                applicant: 'Suresh Bisen',
+                village: 'Mehatakheda',
+                refNo: 'Gat No. 142/2',
+                docName: 'aadhaar_satbara.jpg',
+                status: 'Processing',
+                createdAt: 'Today, 11:15 AM'
+              }
+            ]
+          }
+        }
+      };
+      saveDatabase(freshDB);
+      return freshDB;
+    }
+
+    function saveDatabase(db) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function getActiveUser() {
+      const db = loadDatabase();
+      if (!db.activeMobile || !db.accounts[db.activeMobile]) return null;
+      return db.accounts[db.activeMobile];
+    }
+
+    // TOAST NOTIFICATION (Replaces alert())
+    function notify(msg, tone = 'info') {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      const themes = {
+        success: 'bg-emerald-900 text-white border-emerald-400',
+        error: 'bg-rose-900 text-white border-rose-400',
+        warn: 'bg-[#ffe500] text-slate-950 border-amber-600',
+        info: 'bg-slate-900 text-white border-[#2874f0]'
+      };
+      el.className = `${themes[tone] || themes.info} border px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-extrabold flex items-center justify-between gap-2 anim-sheet-up pointer-events-auto`;
+      el.innerHTML = `<span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    // =========================================================================
+    // HYBRID ONLINE + OFFLINE NETWORK & AUTO-SYNC ENGINE
+    // =========================================================================
+    function updateNetworkUI() {
+      const pill = document.getElementById('networkStatusPill');
+      const dot = document.getElementById('netDot');
+      const txt = document.getElementById('netText');
+      const strip = document.getElementById('offlineAlertStrip');
+      const stripMsg = document.getElementById('offlineStripMsg');
+      const syncBtn = document.getElementById('btnSyncOffline');
+      const user = getActiveUser();
+      const unsyncedCount = user ? user.orders.filter(o => o.synced === false).length : 0;
+
+      if (isNetworkOnline) {
+        pill.className = 'px-2 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/50 text-[9px] font-black flex items-center gap-1 transition';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse';
+        txt.textContent = 'Online';
+        if (unsyncedCount > 0) {
+          strip.classList.remove('hidden');
+          stripMsg.textContent = `🔄 ${unsyncedCount} Offline Order sync ke liye taiyar hai!`;
+          syncBtn.classList.remove('hidden');
+        } else {
+          strip.classList.add('hidden');
+          syncBtn.classList.add('hidden');
+        }
+      } else {
+        pill.className = 'px-2 py-1 rounded-full bg-amber-400 text-slate-950 border border-amber-600 text-[9px] font-black flex items-center gap-1 transition';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-950';
+        txt.textContent = 'Offline';
+        strip.classList.remove('hidden');
+        stripMsg.textContent = '🟠 Offline Mode — Bina Net SMS Order & Offline Cart Chalu Hai!';
+        syncBtn.classList.add('hidden');
+      }
+    }
+
+    function toggleSimulatedNetwork() {
+      isNetworkOnline = !isNetworkOnline;
+      updateNetworkUI();
+      if (isNetworkOnline) {
+        syncOfflineQueueNow();
+        notify('🟢 Online Mode Chalu — Sabhi orders live sync ho gaye!', 'success');
+      } else {
+        notify('🟠 Offline Mode Demo — Ab bina internet Offline / SMS order test karein!', 'warn');
+      }
+    }
+
+    function syncOfflineQueueNow() {
+      const db = loadDatabase();
+      const user = db.accounts[db.activeMobile];
+      if (!user) return;
+      let count = 0;
+      user.orders.forEach(o => {
+        if (o.synced === false) {
+          o.synced = true;
+          count++;
+        }
+      });
+      if (count > 0) {
+        saveDatabase(db);
+        renderEntireApp();
+        notify(`✅ ${count} Offline Order Online Server se Sync Ho Gaye!`, 'success');
+      }
+      updateNetworkUI();
+    }
+
+    window.addEventListener('online', () => { isNetworkOnline = true; syncOfflineQueueNow(); });
+    window.addEventListener('offline', () => { isNetworkOnline = false; updateNetworkUI(); });
+
+    // =========================================================================
+    // LANGUAGE (ENGLISH / HINDI / MARATHI) & THEME (LIGHT / DARK)
+    // =========================================================================
+    function setAppLanguage(lang) {
+      currentLang = lang;
+      const db = loadDatabase();
+      db.lang = lang;
+      saveDatabase(db);
+
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const badgeMap = { en: 'EN', hi: 'हिंदी', mr: 'मराठी' };
+      const headerBadge = document.getElementById('headerLangBadge');
+      if (headerBadge) headerBadge.textContent = badgeMap[lang] || 'EN';
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.lang === lang) {
+          btn.className = 'lang-btn py-2 px-2 rounded-xl border-2 border-[#2874f0] bg-[#2874f0] text-white text-xs font-black transition';
+        } else {
+          btn.className = 'lang-btn py-2 px-2 rounded-xl border-2 border-theme surface-subtle text-sec text-xs font-black transition';
+        }
+      });
+      document.querySelectorAll('.lang-pill').forEach(btn => {
+        if (btn.dataset.lang === lang) {
+          btn.classList.add('bg-[#ffe500]', 'text-slate-950');
+        } else {
+          btn.classList.remove('bg-[#ffe500]', 'text-slate-950');
+        }
+      });
+
+      initAiWelcomeMessage();
+    }
+
+    function cycleLanguage() {
+      const order = ['en', 'hi', 'mr'];
+      const next = order[(order.indexOf(currentLang) + 1) % order.length];
+      setAppLanguage(next);
+      const names = { en: 'English', hi: 'हिंदी (Hindi)', mr: 'मराठी (Marathi)' };
+      notify(`🌐 Language: ${names[next]}`, 'info');
+    }
+
+    function applyTheme(mode) {
+      currentTheme = mode;
+      const db = loadDatabase();
+      db.theme = mode;
+      saveDatabase(db);
+
+      if (mode === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+
+      document.querySelectorAll('.themeIconLabel').forEach(el => {
+        el.textContent = mode === 'dark' ? '🌙 Dark' : '☀️ Light';
+      });
+      document.querySelectorAll('.themeIconShort').forEach(el => {
+        el.textContent = mode === 'dark' ? '🌙' : '☀️';
+      });
+
+      const btnL = document.getElementById('btnThemeLight');
+      const btnD = document.getElementById('btnThemeDark');
+      if (btnL && btnD) {
+        if (mode === 'light') {
+          btnL.className = 'py-2.5 px-3 rounded-xl border-2 border-[#2874f0] bg-[#2874f0] text-white text-xs font-black flex items-center justify-center gap-1.5 transition';
+          btnD.className = 'py-2.5 px-3 rounded-xl border-2 border-theme surface-subtle text-sec text-xs font-black flex items-center justify-center gap-1.5 transition';
+        } else {
+          btnD.className = 'py-2.5 px-3 rounded-xl border-2 border-[#2874f0] bg-[#2874f0] text-white text-xs font-black flex items-center justify-center gap-1.5 transition';
+          btnL.className = 'py-2.5 px-3 rounded-xl border-2 border-theme surface-subtle text-sec text-xs font-black flex items-center justify-center gap-1.5 transition';
+        }
+      }
+    }
+
+    function toggleThemeMode() {
+      applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+    }
+
+    // =========================================================================
+    // GPAY / PHONEPE / PAYTM / BHIM LOGOS & QR CODE MODAL
+    // =========================================================================
+    function getUpiBrandLogosHtml() {
+      return `
+        <div class="grid grid-cols-4 gap-2">
+          <!-- Google Pay (GPay) Logo -->
+          <div class="surface-subtle border border-theme rounded-xl p-2 flex flex-col items-center justify-center">
+            <svg viewBox="0 0 48 24" class="h-5 w-11">
+              <text x="4" y="17" font-size="14" font-weight="900" fill="#4285F4">G</text>
+              <text x="16" y="17" font-size="12" font-weight="800" fill="#34A853">Pay</text>
+            </svg>
+            <span class="text-[9px] font-extrabold text-sec mt-0.5">GPay</span>
+          </div>
+          <!-- PhonePe Logo -->
+          <div class="surface-subtle border border-theme rounded-xl p-2 flex flex-col items-center justify-center">
+            <div class="w-6 h-6 rounded-full bg-[#5f259f] text-white font-black text-xs flex items-center justify-center">पे</div>
+            <span class="text-[9px] font-extrabold text-sec mt-0.5">PhonePe</span>
+          </div>
+          <!-- Paytm Logo -->
+          <div class="surface-subtle border border-theme rounded-xl p-2 flex flex-col items-center justify-center">
+            <div class="text-[11px] font-black tracking-tight"><span class="text-[#002970] dark:text-blue-300">Pay</span><span class="text-[#00baf2]">tm</span></div>
+            <span class="text-[9px] font-extrabold text-sec mt-0.5">Paytm</span>
+          </div>
+          <!-- BHIM UPI Logo -->
+          <div class="surface-subtle border border-theme rounded-xl p-2 flex flex-col items-center justify-center">
+            <div class="text-[11px] font-black text-orange-600">BHIM<span class="text-emerald-600">UPI</span></div>
+            <span class="text-[9px] font-extrabold text-sec mt-0.5">BHIM</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function getDetailedQrSvg(amountText = '') {
+      return `
+        <div class="bg-white p-3.5 rounded-3xl border-2 border-[#2874f0] shadow-md inline-block mx-auto">
+          <svg viewBox="0 0 120 120" class="w-44 h-44 mx-auto">
+            <rect width="120" height="120" fill="#ffffff"/>
+            <rect x="8" y="8" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="5"/>
+            <rect x="16" y="16" width="12" height="12" rx="2" fill="#0f172a"/>
+            <rect x="84" y="8" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="5"/>
+            <rect x="92" y="16" width="12" height="12" rx="2" fill="#0f172a"/>
+            <rect x="8" y="84" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="5"/>
+            <rect x="16" y="92" width="12" height="12" rx="2" fill="#0f172a"/>
+            <rect x="44" y="10" width="6" height="6" fill="#0f172a"/><rect x="56" y="10" width="12" height="6" fill="#2874f0"/>
+            <rect x="44" y="22" width="12" height="6" fill="#0f172a"/><rect x="64" y="22" width="6" height="12" fill="#0f172a"/>
+            <rect x="10" y="44" width="12" height="6" fill="#0f172a"/><rect x="28" y="44" width="6" height="12" fill="#2874f0"/>
+            <rect x="10" y="62" width="6" height="12" fill="#0f172a"/><rect x="22" y="66" width="12" height="6" fill="#0f172a"/>
+            <rect x="43" y="43" width="34" height="34" rx="8" fill="#2874f0"/>
+            <text x="60" y="58" text-anchor="middle" font-size="9" font-weight="900" fill="#ffe500">GOAL</text>
+            <text x="60" y="69" text-anchor="middle" font-size="7.5" font-weight="900" fill="#ffffff">GONDIA</text>
+            <rect x="84" y="44" width="12" height="6" fill="#0f172a"/><rect x="102" y="44" width="10" height="10" fill="#10b981"/>
+            <rect x="84" y="60" width="6" height="14" fill="#0f172a"/><rect x="96" y="64" width="16" height="6" fill="#0f172a"/>
+            <rect x="44" y="84" width="10" height="10" fill="#0f172a"/><rect x="60" y="84" width="14" height="6" fill="#2874f0"/>
+            <rect x="44" y="102" width="16" height="8" fill="#0f172a"/><rect x="68" y="96" width="10" height="14" fill="#0f172a"/>
+            <rect x="84" y="84" width="12" height="12" fill="#0f172a"/><rect x="100" y="88" width="12" height="6" fill="#2874f0"/>
+            <rect x="84" y="102" width="28" height="8" fill="#0f172a"/>
+          </svg>
+          <div class="text-center mt-1.5">
+            <div class="text-[11px] font-black text-slate-900">UPI ID: ${SHOP_UPI_ID}</div>
+            ${amountText ? `<div class="text-xs font-black text-emerald-700">Payable Amount: ${amountText}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function openUpiQrModal(customAmount = null) {
+      const { netSum } = getCartSummary();
+      const payAmt = customAmount !== null ? customAmount : (netSum > 0 ? netSum : '');
+      const amtLabel = payAmt ? `₹${payAmt}` : 'Any Amount';
+      const upiDeepLink = `upi://pay?pa=${SHOP_UPI_ID}&pn=GOAL%20GONDIA&cu=INR${payAmt ? '&am=' + payAmt : ''}`;
+
+      document.getElementById('upiQrModalBody').innerHTML = `
+        <div class="space-y-3 text-center">
+          ${getUpiBrandLogosHtml()}
+          ${getDetailedQrSvg(amtLabel)}
+          <div class="text-[11px] text-sec font-semibold">
+            Kisi bhi UPI App (GPay, PhonePe, Paytm, BHIM) se QR scan karke seedha payment karein.
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="${upiDeepLink}"
+              class="py-2.5 px-3 rounded-xl bg-[#2874f0] text-white font-black text-xs flex items-center justify-center gap-1 shadow">
+              <span>⚡</span><span>Open UPI App</span>
+            </a>
+            <button onclick="copyUpiId()"
+              class="py-2.5 px-3 rounded-xl surface-subtle border border-theme text-main font-black text-xs">
+              📋 Copy UPI ID
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('upiQrBackdrop').classList.remove('hidden');
+    }
+
+    function closeUpiQrModal() {
+      document.getElementById('upiQrBackdrop').classList.add('hidden');
+    }
+
+    function copyTextSafely(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+      }
+    }
+
+    function copyUpiId() {
+      copyTextSafely(SHOP_UPI_ID);
+      notify(`✓ UPI ID ${SHOP_UPI_ID} copy ho gaya!`, 'success');
+    }
+
+    // =========================================================================
+    // OFFLINE SMS ORDER SYSTEM (WORKS WITH 0 INTERNET)
+    // =========================================================================
+    function buildSmsOrderMessage(customListText = '', addressText = '') {
+      const user = getActiveUser();
+      const custName = user ? user.name : 'Customer';
+      const custMob = user ? user.mobile : '';
+      const addr = addressText || 'Mehatakheda, Kadikasa, Deori - 441901';
+
+      let listBody = customListText;
+      let totalLine = '';
+      if (!listBody && shoppingCart.length > 0) {
+        const { netSum, cashbackSum } = getCartSummary();
+        listBody = shoppingCart.map(item => {
+          const p = KIRANA_PRODUCTS.find(prod => prod.id === item.id);
+          return `${item.qty}x ${p.name.split('(')[0].trim()}`;
+        }).join(', ');
+        totalLine = `\nBill: Rs.${netSum} | Cashback: Rs.${cashbackSum}`;
+      }
+      if (!listBody) {
+        listBody = '1x Tata Tea Agni 250g, 1x Everest Haldi 100g, 1x Fortune Oil 1L';
+      }
+
+      return `GOAL GONDIA OFFLINE ORDER\nName: ${custName} (${custMob})\nItems: ${listBody}${totalLine}\nAddr: ${addr}`;
+    }
+
+    function openOfflineSmsModal() {
+      const prefilledItems = shoppingCart.length > 0
+        ? shoppingCart.map(item => {
+            const p = KIRANA_PRODUCTS.find(prod => prod.id === item.id);
+            return `${item.qty}x ${p.name.split('(')[0].trim()}`;
+          }).join(', ')
+        : '';
+
+      document.getElementById('offlineSmsBody').innerHTML = `
+        <div class="p-3 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-main">
+          <div class="font-black text-xs">📩 Bina Internet (Offline SMS) Se Order Kaise Karein?</div>
+          <p class="text-[11px] text-sec mt-1">
+            Agar aapke mobile me internet data nahi hai, to niche saman likhein aur <strong>"Send SMS & Save"</strong> dabayein. Aapke phone ka SMS box khul jayega aur order app me bhi save ho jayega!
+          </p>
+        </div>
+
+        <div>
+          <label class="block font-extrabold text-sec mb-1">Kirana Saman Likhein *</label>
+          <textarea id="smsOrderItemsInput" rows="3" placeholder="Jaise: 1x Tata Agni 250g, 2x Everest Masala ₹10, 1x Parle-G ₹5..."
+            class="w-full p-2.5 rounded-xl border border-theme surface-subtle text-main font-semibold outline-none focus:border-[#2874f0]">${prefilledItems}</textarea>
+        </div>
+
+        <div>
+          <label class="block font-extrabold text-sec mb-1">Gaon / Delivery Pata</label>
+          <input id="smsOrderAddrInput" type="text" value="Mehatakheda, Post Kadikasa, Ta. Deori - 441901"
+            class="w-full px-3 py-2 rounded-xl border border-theme surface-card text-main font-semibold outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="triggerDirectSmsAndSave()"
+            class="py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs shadow">
+            📩 Send SMS & Save
+          </button>
+          <button type="button" onclick="copyOfflineSmsText()"
+            class="py-3 rounded-xl surface-subtle border border-theme text-main font-black text-xs">
+            📋 Copy SMS Text
+          </button>
+        </div>
+      `;
+      document.getElementById('offlineSmsBackdrop').classList.remove('hidden');
+    }
+
+    function closeOfflineSmsModal() {
+      document.getElementById('offlineSmsBackdrop').classList.add('hidden');
+    }
+
+    function copyOfflineSmsText() {
+      const items = document.getElementById('smsOrderItemsInput')?.value.trim() || '';
+      const addr = document.getElementById('smsOrderAddrInput')?.value.trim() || '';
+      const smsMsg = buildSmsOrderMessage(items, addr);
+      copyTextSafely(smsMsg);
+      notify(`📋 SMS Text copy ho gaya! ${SHOP_SMS_NUMBER} par bhejein.`, 'success');
+    }
+
+    function triggerDirectSmsAndSave() {
+      const itemsText = document.getElementById('smsOrderItemsInput')?.value.trim();
+      const address = document.getElementById('smsOrderAddrInput')?.value.trim() || 'Mehatakheda, Kadikasa, Deori - 441901';
+      if (!itemsText) {
+        notify('Kripya saman ka naam likhein!', 'warn');
+        return;
+      }
+
+      const db = loadDatabase();
+      const user = db.accounts[db.activeMobile];
+      if (user) {
+        const newOrder = {
+          id: 'SMS-' + Math.floor(100000 + Math.random() * 900000),
+          itemsText: `📩 Offline SMS: ${itemsText}`,
+          netPaid: shoppingCart.length > 0 ? getCartSummary().netSum : 0,
+          walletUsed: 0,
+          cashbackEarn: shoppingCart.length > 0 ? Math.max(5, getCartSummary().cashbackSum) : 5,
+          cashbackDone: false,
+          orderChannel: 'Offline SMS Order',
+          synced: isNetworkOnline,
+          paymentMethod: 'Cash on Delivery (COD)',
+          address,
+          step: 0,
+          createdAt: 'Just Now (SMS)'
+        };
+        user.orders.unshift(newOrder);
+        saveDatabase(db);
+      }
+
+      const smsBody = buildSmsOrderMessage(itemsText, address);
+      const smsUrl = `sms:${SHOP_SMS_NUMBER}?body=${encodeURIComponent(smsBody)}`;
+      shoppingCart = [];
+      updateFloatingCart();
+      closeOfflineSmsModal();
+      updateNetworkUI();
+      notify('📩 Offline SMS Order save ho gaya aur SMS app khul raha hai!', 'success');
+      window.location.href = smsUrl;
+      switchTab('account');
+    }
+
+    // =========================================================================
+    // WHATSAPP SHARE ENGINE
+    // =========================================================================
+    function openWhatsAppText(message) {
+      const url = 'https://wa.me/?text=' + encodeURIComponent(message);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      notify('📲 WhatsApp share khul raha hai...', 'success');
+    }
+
+    function shareProductOnWhatsApp(prodId) {
+      const p = KIRANA_PRODUCTS.find(item => item.id === prodId);
+      if (!p) return;
+      let msg = `🛒 *GOAL GONDIA Kirana Deal*\n`;
+      msg += `📦 *${p.name}*\n`;
+      msg += `💰 Rate: ₹${p.price} (MRP ₹${p.mrp})\n`;
+      if (p.darjanQty) {
+        msg += `🧼 *1 Darjan (12 Pcs) Wholesale:* ₹${p.darjanPrice}/pc (Total ₹${Math.round(p.darjanPrice * 12)})\n`;
+      }
+      if (p.cashback > 0) {
+        msg += `🎟️ *Coupon Cashback:* +₹${p.cashback} per pack Wallet me!\n`;
+      }
+      msg += `📍 Mehatakheda, Kadikasa, Deori, Dist. Gondia - 441901`;
+      openWhatsAppText(msg);
+    }
+
+    function shareVoucherOnWhatsApp(code, amount, choice) {
+      const msg = `🎟️ *GOAL GONDIA Official Shop Cashback Voucher*\n` +
+        `🔑 Voucher Code: *${code}*\n` +
+        `💵 Amount: *₹${amount}*\n` +
+        `🛍️ Redeem Type: *${choice}*\n` +
+        `📍 Dukan Pata: Mehatakheda, Kadikasa, Deori, Dist. Gondia - 441901`;
+      openWhatsAppText(msg);
+    }
+
+    function shareCscTokenOnWhatsApp(token, serviceTitle, applicant) {
+      const msg = `🏛️ *GOAL GONDIA CSC Digital Seva Token*\n` +
+        `🎫 Token No: *${token}*\n` +
+        `📄 Seva: *${serviceTitle}*\n` +
+        `👤 Applicant: ${applicant}\n` +
+        `📍 Mehatakheda, Kadikasa, Deori, Dist. Gondia - 441901`;
+      openWhatsAppText(msg);
+    }
+
+    function shareAppOnWhatsApp() {
+      const msg = `🙏 *GOAL GONDIA — Online + Offline Kirana & CSC Super App!*\n` +
+        `✅ ₹5 se ₹200 tak sabhi asli kirana (Tata Agni Tea, Everest Masala, Refined Oil, Darjan Sabun)\n` +
+        `📩 Internet na ho tab bhi Offline SMS Order suvidha\n` +
+        `📲 GPay, PhonePe, Paytm QR Payment + Wallet Cashback\n` +
+        `🏛️ Utpanna, Jati, 7/12, PAN Card sabhi CSC Seva ghar baithe!\n` +
+        `📍 At. Mehatakheda, Post. Kadikasa, Ta. Deori, Dist. Gondia - 441901`;
+      openWhatsAppText(msg);
+    }
+
+    // =========================================================================
+    // 1. PERMANENT MOBILE OTP LOGIN & ACCOUNT PERSISTENCE
+    // =========================================================================
+    function requestLoginOtp() {
+      const mobile = document.getElementById('inputMobile').value.trim();
+      if (!/^\d{10}$/.test(mobile)) {
+        notify('Kripya sahi 10-digit mobile number dalein!', 'error');
+        return;
+      }
+
+      const db = loadDatabase();
+      const existing = db.accounts[mobile];
+      const nameWrap = document.getElementById('newCustomerNameWrap');
+
+      if (!existing) {
+        nameWrap.classList.remove('hidden');
+      } else {
+        nameWrap.classList.add('hidden');
+      }
+
+      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('otpHintCode').textContent = generatedOtp;
+      document.getElementById('otpBoxWrap').classList.remove('hidden');
+      document.getElementById('btnRequestOtp').classList.add('hidden');
+      document.getElementById('btnConfirmOtp').classList.remove('hidden');
+
+      notify(`📩 OTP ${generatedOtp} bhej diya gaya hai!`, 'info');
+    }
+
+    function autoFillOtp() {
+      document.getElementById('inputOtp').value = generatedOtp;
+      notify('✓ OTP Auto-Fill ho gaya!', 'success');
+    }
+
+    function verifyLoginOtp() {
+      const mobile = document.getElementById('inputMobile').value.trim();
+      const otpVal = document.getElementById('inputOtp').value.trim();
+
+      if (otpVal !== generatedOtp) {
+        notify('Galat OTP! Auto-Fill button dabayein ya sahi OTP dalein.', 'error');
+        return;
+      }
+
+      const db = loadDatabase();
+      let account = db.accounts[mobile];
+
+      if (!account) {
+        const fullName = document.getElementById('inputFullName').value.trim();
+        if (!fullName) {
+          notify('Pehli baar registration ke liye apna pura naam dalein!', 'warn');
+          return;
+        }
+        account = {
+          mobile,
+          name: fullName,
+          walletId: 'GG-' + mobile.slice(-4),
+          walletBalance: 5,
+          totalEarned: 5,
+          createdAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+          ledger: [
+            {
+              id: 'TX-' + Math.floor(100 + Math.random() * 900),
+              type: 'credit',
+              amount: 5,
+              title: '🎁 New Registration Welcome Coupon Cashback',
+              time: 'Just Now'
+            }
+          ],
+          vouchers: [],
+          orders: [],
+          cscTokens: []
+        };
+        db.accounts[mobile] = account;
+        notify(`🎉 Badhai ho ${fullName}! ₹5 Welcome Cashback wallet me jama ho gaya!`, 'success');
+      } else {
+        notify(`👋 Wapas swagat hai ${account.name}! Aapka ₹${account.walletBalance} wallet restore ho gaya.`, 'success');
+      }
+
+      db.activeMobile = mobile;
+      saveDatabase(db);
+      resetLoginInputs();
+      renderEntireApp();
+    }
+
+    function quickStartAccount(type) {
+      const db = loadDatabase();
+      if (type === 'returning') {
+        db.activeMobile = '9422104419';
+        saveDatabase(db);
+        renderEntireApp();
+        notify('👋 Purana account (Suresh Bisen) ₹15 wallet ke saath khul gaya!', 'success');
+      } else {
+        const randomNum = '97' + Math.floor(10000000 + Math.random() * 89999999);
+        document.getElementById('inputMobile').value = randomNum;
+        requestLoginOtp();
+        document.getElementById('inputFullName').value = 'Rameshwar Rahangdale';
+        autoFillOtp();
+        notify('Naya number aur OTP taiyar hai — Verify par click karein!', 'info');
+      }
+    }
+
+    function resetLoginInputs() {
+      document.getElementById('inputMobile').value = '';
+      document.getElementById('inputFullName').value = '';
+      document.getElementById('inputOtp').value = '';
+      document.getElementById('newCustomerNameWrap').classList.add('hidden');
+      document.getElementById('otpBoxWrap').classList.add('hidden');
+      document.getElementById('btnRequestOtp').classList.remove('hidden');
+      document.getElementById('btnConfirmOtp').classList.add('hidden');
+    }
+
+    function logoutUser() {
+      const db = loadDatabase();
+      db.activeMobile = null;
+      saveDatabase(db);
+      shoppingCart = [];
+      appliedCouponCode = null;
+      renderEntireApp();
+      notify('Logout ho gaya. Dobara wahi mobile number dalne par sara data wapas milega.', 'info');
+    }
+
+    // =========================================================================
+    // 2. MAIN APP RENDERING, CAROUSELS & CATEGORY-WISE BANNERS + PRODUCTS
+    // =========================================================================
+    function renderEntireApp() {
+      const user = getActiveUser();
+      const loginSec = document.getElementById('loginScreen');
+      const mainSec = document.getElementById('mainCustomerApp');
+
+      if (!user) {
+        loginSec.classList.remove('hidden');
+        mainSec.classList.add('hidden');
+        return;
+      }
+
+      loginSec.classList.add('hidden');
+      mainSec.classList.remove('hidden');
+
+      document.getElementById('topHeaderWallet').textContent = `₹${user.walletBalance}`;
+      document.getElementById('drawerCustName').textContent = user.name;
+      document.getElementById('drawerCustMobile').textContent = `+91 ${user.mobile} • ${user.walletId}`;
+      document.getElementById('accAvatar').textContent = user.name.charAt(0).toUpperCase();
+      document.getElementById('accName').textContent = user.name;
+      document.getElementById('accMobile').textContent = `+91 ${user.mobile} • ID: ${user.walletId}`;
+
+      renderCategoryShowcase('homeCategoryShowcase', true);
+      renderCategoryShowcase('dedicatedCategoryShowcase', false);
+      renderCscCards('homeCscGrid');
+      renderCscCards('dedicatedCscGrid');
+      renderCscTokensList();
+      renderWalletView();
+      renderOrdersList();
+      updateFloatingCart();
+      updateNetworkUI();
+    }
+
+    function renderSingleProductCard(p) {
+      const cartItem = shoppingCart.find(c => c.id === p.id);
+      const qty = cartItem ? cartItem.qty : 0;
+      const offPct = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      const isDarjanActive = p.darjanQty && qty >= p.darjanQty;
+
+      return `
+        <div class="rounded-2xl border border-theme surface-card overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition">
+          <div onclick="openProductSheet('${p.id}')" class="cursor-pointer">
+            <div class="h-24 bg-gradient-to-br ${p.bg} flex items-center justify-center relative">
+              ${getProductArtSvg(p.art)}
+              ${p.cashback > 0
+                ? `<span class="absolute top-1.5 left-1.5 bg-emerald-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-md shadow border border-dashed border-white/70">🎟️ +₹${p.cashback} Back</span>`
+                : ''}
+              ${p.darjanQty
+                ? `<span class="absolute top-1.5 left-1.5 bg-[#ffe500] text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded-md shadow">12 Pcs: ₹${p.darjanPrice}/pc</span>`
+                : ''}
+              <button type="button" onclick="event.stopPropagation(); shareProductOnWhatsApp('${p.id}')" title="Share on WhatsApp"
+                class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[11px] shadow active:scale-90">
+                📲
+              </button>
+              <span class="absolute bottom-1.5 right-1.5 bg-white/95 text-slate-900 text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow-sm">★ ${p.rating}</span>
+            </div>
+
+            <div class="p-2.5">
+              <div class="text-[11px] font-extrabold text-main line-clamp-2 leading-snug">${p.name}</div>
+              <div class="text-[10px] text-mut font-medium mt-0.5">${p.unit}</div>
+              <div class="mt-1.5 flex items-baseline gap-1.5">
+                <span class="text-sm font-black text-main">₹${isDarjanActive ? p.darjanPrice : p.price}</span>
+                ${p.mrp > p.price ? `<span class="text-[10px] text-mut line-through">₹${p.mrp}</span>` : ''}
+                ${offPct > 0 ? `<span class="text-[9px] font-extrabold text-emerald-600 dark:text-emerald-400">${offPct}% off</span>` : ''}
+              </div>
+
+              ${p.cashback > 0 ? `
+                <div class="coupon-ticket mt-1.5 px-2 py-0.5 text-[9px] font-black flex items-center justify-between">
+                  <span>🎟️ ${p.couponTag}</span>
+                  <span>+₹${p.cashback}/pc</span>
+                </div>
+              ` : ''}
+
+              ${p.darjanQty
+                ? `<div class="text-[9px] font-extrabold text-[#2874f0] dark:text-blue-300 mt-1">1 Darjan (12) = ₹${Math.round(p.darjanPrice * 12)}</div>`
+                : ''}
+            </div>
+          </div>
+
+          <div class="px-2.5 pb-2.5 space-y-1.5">
+            ${qty === 0 ? `
+              <button onclick="addProductToCart('${p.id}', 1)"
+                class="w-full py-1.5 rounded-xl bg-blue-500/10 hover:bg-[#2874f0] text-[#2874f0] dark:text-blue-300 hover:text-white border border-blue-400/40 font-extrabold text-[11px] transition">
+                + Add
+              </button>
+              ${p.darjanQty ? `
+                <button onclick="addProductToCart('${p.id}', 12)"
+                  class="w-full py-1 rounded-lg bg-[#ffe500] hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] transition">
+                  +1 Darjan (12 Pcs)
+                </button>
+              ` : ''}
+            ` : `
+              <div class="flex items-center justify-between bg-[#2874f0] text-white rounded-xl px-2 py-1">
+                <button onclick="changeProductQty('${p.id}', -1)" class="w-6 h-6 font-black text-sm">−</button>
+                <span class="text-[11px] font-black">${qty} ${isDarjanActive ? '✓Darjan' : ''}</span>
+                <button onclick="changeProductQty('${p.id}', 1)" class="w-6 h-6 font-black text-sm">+</button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCategoryShowcase(containerId, applyHomeFilter) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const catsToShow = CATEGORIES.filter(cat => {
+        if (applyHomeFilter && selectedCategory !== 'all' && cat.id !== selectedCategory) return false;
+        return true;
+      });
+
+      let htmlOut = '';
+      catsToShow.forEach(cat => {
+        const items = KIRANA_PRODUCTS.filter(p => {
+          const inCat = p.category === cat.id;
+          const matchSearch = !currentSearch || p.name.toLowerCase().includes(currentSearch) || p.unit.toLowerCase().includes(currentSearch) || cat.title.toLowerCase().includes(currentSearch);
+          return inCat && matchSearch;
+        });
+
+        if (items.length === 0) return;
+
+        htmlOut += `
+          <div class="surface-card p-3 shadow-sm border-y">
+            <!-- Dedicated Category Banner -->
+            <div class="rounded-2xl bg-gradient-to-r ${cat.bannerGradient} p-3 text-white mb-2.5 flex items-center justify-between shadow-sm">
+              <div class="max-w-[78%]">
+                <span class="text-[9px] font-black uppercase bg-black/25 px-2 py-0.5 rounded-full">${cat.bannerBadge}</span>
+                <div class="text-xs font-black mt-1 leading-snug">${cat.bannerHeadline}</div>
+                <div class="text-[10px] text-white/90 mt-0.5 leading-tight">${cat.bannerSub}</div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl shrink-0">
+                ${cat.bannerIcon}
+              </div>
+            </div>
+
+            <!-- Category Title -->
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-black text-main">${cat.title}</h3>
+              <span class="text-[10px] font-bold text-mut">${items.length} Items</span>
+            </div>
+
+            <!-- Category Product Grid -->
+            <div class="grid grid-cols-2 gap-2.5">
+              ${items.map(p => renderSingleProductCard(p)).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!htmlOut) {
+        htmlOut = `<div class="surface-card p-8 text-center text-xs font-semibold text-mut">Koi saman nahi mila. Doosra naam search karein.</div>`;
+      }
+
+      container.innerHTML = htmlOut;
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      const tabs = ['home', 'kirana', 'csc', 'wallet', 'account'];
+      tabs.forEach(t => {
+        const viewEl = document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1));
+        const btnEl = document.getElementById('navBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (t === tabName) {
+          viewEl.classList.remove('hidden');
+          btnEl.classList.remove('text-mut');
+          btnEl.classList.add('text-[#2874f0]', 'anim-bounce-icon');
+          setTimeout(() => btnEl.classList.remove('anim-bounce-icon'), 400);
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.classList.add('text-mut');
+          btnEl.classList.remove('text-[#2874f0]');
+        }
+      });
+      document.getElementById('mainScrollViewport').scrollTop = 0;
+      renderEntireApp();
+    }
+
+    function openSideDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('sideDrawer').classList.remove('-translate-x-full');
+    }
+
+    function closeSideDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('sideDrawer').classList.add('-translate-x-full');
+    }
+
+    function drawerNavigate(tab, scrollToOrders = false) {
+      closeSideDrawer();
+      switchTab(tab);
+      if (scrollToOrders) {
+        setTimeout(() => {
+          const el = document.getElementById('accountOrdersSection');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 80);
+      }
+    }
+
+    function setupCarousels() {
+      const topDots = document.getElementById('topBannerDots');
+      topDots.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const dot = document.createElement('button');
+        dot.className = `h-1.5 rounded-full transition-all ${i === 0 ? 'w-5 bg-white' : 'w-1.5 bg-white/50'}`;
+        dot.onclick = () => { topSlideIndex = i; syncCarouselPositions(); };
+        topDots.appendChild(dot);
+      }
+
+      const midDots = document.getElementById('midBannerDots');
+      midDots.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const dot = document.createElement('button');
+        dot.className = `h-1.5 rounded-full transition-all ${i === 0 ? 'w-4 bg-white' : 'w-1.5 bg-white/50'}`;
+        dot.onclick = () => { midSlideIndex = i; syncCarouselPositions(); };
+        midDots.appendChild(dot);
+      }
+
+      setInterval(() => {
+        topSlideIndex = (topSlideIndex + 1) % 5;
+        midSlideIndex = (midSlideIndex + 1) % 3;
+        syncCarouselPositions();
+      }, 3600);
+    }
+
+    function stepTopBanner(dir) {
+      topSlideIndex = (topSlideIndex + dir + 5) % 5;
+      syncCarouselPositions();
+    }
+
+    function syncCarouselPositions() {
+      const topTrack = document.getElementById('topBannerTrack');
+      const midTrack = document.getElementById('midBannerTrack');
+      if (topTrack) topTrack.style.transform = `translateX(-${topSlideIndex * 100}%)`;
+      if (midTrack) midTrack.style.transform = `translateX(-${midSlideIndex * 100}%)`;
+
+      const topDotEls = document.getElementById('topBannerDots')?.children || [];
+      Array.from(topDotEls).forEach((d, idx) => {
+        d.className = `h-1.5 rounded-full transition-all ${idx === topSlideIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/50'}`;
+      });
+
+      const midDotEls = document.getElementById('midBannerDots')?.children || [];
+      Array.from(midDotEls).forEach((d, idx) => {
+        d.className = `h-1.5 rounded-full transition-all ${idx === midSlideIndex ? 'w-4 bg-white' : 'w-1.5 bg-white/50'}`;
+      });
+    }
+
+    function selectCategoryFilter(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-chip').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#2874f0] text-white shadow-sm shrink-0 transition';
+        } else {
+          btn.className = 'cat-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold surface-subtle border shrink-0 transition';
+        }
+      });
+      renderCategoryShowcase('homeCategoryShowcase', true);
+    }
+
+    function onSearchQueryChange(val) {
+      currentSearch = val.trim().toLowerCase();
+      document.getElementById('btnClearSearch').classList.toggle('hidden', !currentSearch);
+      if (activeTab !== 'home' && activeTab !== 'kirana') {
+        switchTab('home');
+      }
+      renderCategoryShowcase('homeCategoryShowcase', true);
+      renderCategoryShowcase('dedicatedCategoryShowcase', false);
+    }
+
+    function clearSearch() {
+      document.getElementById('globalSearchInput').value = '';
+      onSearchQueryChange('');
+    }
+
+    // PRODUCT DETAILS SHEET
+    function openProductSheet(prodId) {
+      const p = KIRANA_PRODUCTS.find(item => item.id === prodId);
+      if (!p) return;
+      let qty = p.darjanQty ? 12 : 1;
+
+      function renderModalInner() {
+        const isBulk = p.darjanQty && qty >= p.darjanQty;
+        const unitRate = isBulk ? p.darjanPrice : p.price;
+        const netTotal = Math.round(unitRate * qty);
+        const mrpSavings = Math.max(0, Math.round((p.mrp - unitRate) * qty));
+        const earnCashback = p.cashback * qty;
+
+        document.getElementById('productSheetContent').innerHTML = `
+          <div class="h-36 rounded-2xl bg-gradient-to-br ${p.bg} flex items-center justify-center relative">
+            <div class="scale-150">${getProductArtSvg(p.art)}</div>
+            <button onclick="shareProductOnWhatsApp('${p.id}')"
+              class="absolute top-2.5 right-2.5 bg-emerald-600 text-white px-2.5 py-1 rounded-full text-[11px] font-black shadow flex items-center gap-1">
+              <span>📲</span><span>WhatsApp Share</span>
+            </button>
+            <span class="absolute bottom-2 right-2 bg-white px-2 py-0.5 rounded-full text-xs font-extrabold text-slate-900 shadow">★ ${p.rating} Rating</span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            ${p.cashback > 0 ? `<div class="coupon-ticket px-2.5 py-1 text-[10px] font-black">🎟️ ${p.couponTag} Rate: +₹${p.cashback} per unit</div>` : ''}
+            ${p.darjanQty ? `<span class="text-[10px] font-black bg-[#ffe500] text-slate-950 px-2.5 py-1 rounded-full">🧼 12 Pcs (1 Darjan) Wholesale: ₹${p.darjanPrice}/pc</span>` : ''}
+          </div>
+
+          <h3 class="text-base font-black text-main mt-2">${p.name}</h3>
+          <div class="text-xs text-mut font-semibold">${p.unit} • GOAL GONDIA Verified Stock</div>
+
+          <ul class="mt-2.5 space-y-1 surface-subtle p-3 rounded-2xl border">
+            ${p.highlights.map(h => `<li class="text-[11px] text-sec font-medium flex items-start gap-1.5"><span class="text-emerald-500 font-black">✓</span><span>${h}</span></li>`).join('')}
+          </ul>
+
+          <div class="mt-3 p-3 rounded-2xl bg-blue-500/10 border border-blue-400/30">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-main">Quantity Chunein:</span>
+              <div class="flex items-center gap-2">
+                ${p.darjanQty ? `<button id="sheetDarjanBtn" class="px-2.5 py-1 rounded-lg bg-[#ffe500] text-slate-950 text-[11px] font-black shadow-sm">1 Darjan (12)</button>` : ''}
+                <div class="flex items-center surface-card border border-theme rounded-xl">
+                  <button id="sheetMinusBtn" class="px-3 py-1 font-black text-sm">−</button>
+                  <span class="px-2.5 text-xs font-black">${qty}</span>
+                  <button id="sheetPlusBtn" class="px-3 py-1 font-black text-sm">+</button>
+                </div>
+              </div>
+            </div>
+
+            ${isBulk ? `<div class="mt-2 text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">✓ Darjan Wholesale Rate Active! (₹${p.darjanPrice}/pc)</div>` : ''}
+
+            <div class="mt-3 pt-2.5 border-t border-blue-400/30 flex items-center justify-between">
+              <div>
+                <div class="text-lg font-black text-main">₹${netTotal} ${mrpSavings > 0 ? `<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">(Save ₹${mrpSavings})</span>` : ''}</div>
+                ${earnCashback > 0 ? `<div class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">🎟️ Coupon Cashback (${qty} × ₹${p.cashback}): +₹${earnCashback}</div>` : ''}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mt-3">
+              <button id="sheetAddBtn" class="py-2.5 rounded-xl surface-card border-2 border-[#2874f0] text-[#2874f0] dark:text-blue-300 font-black text-xs">
+                + Add to Cart
+              </button>
+              <button id="sheetBuyNowBtn" class="py-2.5 rounded-xl bg-[#2874f0] text-white font-black text-xs shadow">
+                ⚡ Buy Now
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('sheetMinusBtn').onclick = () => { if (qty > 1) { qty--; renderModalInner(); } };
+        document.getElementById('sheetPlusBtn').onclick = () => { qty++; renderModalInner(); };
+        if (document.getElementById('sheetDarjanBtn')) {
+          document.getElementById('sheetDarjanBtn').onclick = () => { qty = 12; renderModalInner(); };
+        }
+        document.getElementById('sheetAddBtn').onclick = () => {
+          addProductToCart(p.id, qty);
+          closeProductSheet();
+        };
+        document.getElementById('sheetBuyNowBtn').onclick = () => {
+          addProductToCart(p.id, qty);
+          closeProductSheet();
+          openCartDrawer();
+        };
+      }
+
+      renderModalInner();
+      document.getElementById('productSheetBackdrop').classList.remove('hidden');
+    }
+
+    function closeProductSheet() {
+      document.getElementById('productSheetBackdrop').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 3. CART, COUPON CASHBACK, ONLINE + OFFLINE SMS ORDER & GPAY/PHONEPE QR
+    // =========================================================================
+    function addProductToCart(prodId, qtyToAdd) {
+      const found = shoppingCart.find(c => c.id === prodId);
+      if (found) {
+        found.qty += qtyToAdd;
+      } else {
+        shoppingCart.push({ id: prodId, qty: qtyToAdd });
+      }
+      renderCategoryShowcase('homeCategoryShowcase', true);
+      renderCategoryShowcase('dedicatedCategoryShowcase', false);
+      updateFloatingCart();
+      notify('✓ Saman tokri (Cart) me add ho gaya!', 'success');
+    }
+
+    function changeProductQty(prodId, delta) {
+      const idx = shoppingCart.findIndex(c => c.id === prodId);
+      if (idx === -1) return;
+      shoppingCart[idx].qty += delta;
+      if (shoppingCart[idx].qty <= 0) shoppingCart.splice(idx, 1);
+      renderCategoryShowcase('homeCategoryShowcase', true);
+      renderCategoryShowcase('dedicatedCategoryShowcase', false);
+      updateFloatingCart();
+      if (!document.getElementById('cartDrawerBackdrop').classList.contains('hidden')) {
+        renderCartDrawer();
+      }
+    }
+
+    function getCartSummary() {
+      let mrpSum = 0;
+      let netSum = 0;
+      let itemCashbackSum = 0;
+      let totalUnits = 0;
+
+      shoppingCart.forEach(item => {
+        const p = KIRANA_PRODUCTS.find(prod => prod.id === item.id);
+        if (!p) return;
+        const isBulk = p.darjanQty && item.qty >= p.darjanQty;
+        const rate = isBulk ? p.darjanPrice : p.price;
+        mrpSum += p.mrp * item.qty;
+        netSum += rate * item.qty;
+        itemCashbackSum += p.cashback * item.qty;
+        totalUnits += item.qty;
+      });
+
+      mrpSum = Math.round(mrpSum);
+      netSum = Math.round(netSum);
+
+      let couponBonus = 0;
+      if (appliedCouponCode && PROMO_COUPONS[appliedCouponCode]) {
+        const c = PROMO_COUPONS[appliedCouponCode];
+        if (netSum >= c.minOrder) {
+          couponBonus = c.bonus;
+        }
+      }
+
+      return {
+        mrpSum,
+        netSum,
+        savingsSum: Math.max(0, mrpSum - netSum),
+        itemCashbackSum,
+        couponBonus,
+        cashbackSum: itemCashbackSum + couponBonus,
+        totalUnits
+      };
+    }
+
+    function updateFloatingCart() {
+      const bar = document.getElementById('floatingCartBar');
+      const aiBtn = document.getElementById('floatingAiBtn');
+      const { netSum, cashbackSum, totalUnits } = getCartSummary();
+      if (totalUnits === 0) {
+        bar.classList.add('hidden');
+        if (aiBtn) aiBtn.style.bottom = '68px';
+        return;
+      }
+      bar.classList.remove('hidden');
+      if (aiBtn) aiBtn.style.bottom = '122px';
+      document.getElementById('floatCartCount').textContent = `${totalUnits} Items`;
+      document.getElementById('floatCartTotal').textContent = `₹${netSum}`;
+      document.getElementById('floatCartCashback').textContent = cashbackSum > 0 ? `🎟️ +₹${cashbackSum} Cashback` : 'Wholesale Rate';
+    }
+
+    function applyCartCouponCode(codeInput) {
+      const code = (codeInput || document.getElementById('cartCouponInput')?.value || '').trim().toUpperCase();
+      if (!code) {
+        notify('Coupon code dalein (Jaise: AGNI5, OIL5PLUS ya GONDIA10)', 'warn');
+        return;
+      }
+      const coupon = PROMO_COUPONS[code];
+      if (!coupon) {
+        notify('Invalid Coupon Code! AGNI5, OIL5PLUS ya GONDIA10 try karein.', 'error');
+        return;
+      }
+      const { netSum } = getCartSummary();
+      if (netSum < coupon.minOrder) {
+        notify(`Is coupon ke liye minimum ₹${coupon.minOrder} ka order chahiye!`, 'warn');
+        return;
+      }
+      appliedCouponCode = code;
+      notify(`🎟️ Coupon ${code} Applied! +₹${coupon.bonus} Extra Cashback joda gaya!`, 'success');
+      renderCartDrawer();
+      updateFloatingCart();
+    }
+
+    function copyCouponCode(code) {
+      appliedCouponCode = code;
+      notify(`🎟️ Coupon ${code} select ho gaya! Cart me automatically apply hoga.`, 'success');
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+    }
+
+    let applyWalletInCart = false;
+    let selectedPaymentMethod = 'Cash on Delivery (COD)';
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cartDrawerBody');
+      const user = getActiveUser();
+      if (!user) return;
+
+      if (shoppingCart.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-8">
+            <div class="text-4xl mb-2">🛒</div>
+            <div class="text-xs font-extrabold text-sec">Aapki Cart Abhi Khali Hai</div>
+            <button onclick="closeCartDrawer()" class="mt-3 px-4 py-2 rounded-xl bg-[#2874f0] text-white text-xs font-extrabold">Kirana Saman Chunein</button>
+          </div>
+        `;
+        return;
+      }
+
+      const { mrpSum, netSum, savingsSum, itemCashbackSum, couponBonus, cashbackSum } = getCartSummary();
+      const canUseWallet = user.walletBalance >= 10;
+      if (!canUseWallet) applyWalletInCart = false;
+      const walletDeduction = (canUseWallet && applyWalletInCart) ? Math.min(user.walletBalance, netSum) : 0;
+      const finalBill = netSum - walletDeduction;
+
+      body.innerHTML = `
+        <div class="space-y-2 max-h-40 overflow-y-auto no-scrollbar">
+          ${shoppingCart.map(item => {
+            const p = KIRANA_PRODUCTS.find(prod => prod.id === item.id);
+            const isBulk = p.darjanQty && item.qty >= p.darjanQty;
+            const rate = isBulk ? p.darjanPrice : p.price;
+            return `
+              <div class="p-2 rounded-2xl border border-theme surface-subtle flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <div class="w-10 h-10 flex items-center justify-center shrink-0">${getProductArtSvg(p.art)}</div>
+                  <div>
+                    <div class="text-xs font-extrabold text-main leading-tight">${p.name}</div>
+                    <div class="text-[11px] font-bold text-sec">₹${rate} × ${item.qty} = ₹${Math.round(rate * item.qty)}</div>
+                    ${p.cashback > 0 ? `<span class="text-[9px] font-black bg-amber-500/20 text-amber-700 dark:text-amber-300 px-1.5 py-0.5 rounded">🎟️ +₹${p.cashback * item.qty} Cashback</span>` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center surface-card rounded-xl border border-theme">
+                  <button onclick="changeProductQty('${p.id}', -1)" class="px-2.5 py-1 font-black text-xs">−</button>
+                  <span class="px-2 text-xs font-black">${item.qty}</span>
+                  <button onclick="changeProductQty('${p.id}', 1)" class="px-2.5 py-1 font-black text-xs">+</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Cashback Coupon Box -->
+        <div class="coupon-ticket p-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-black">🎟️ Apply Cashback Coupon</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="applyCartCouponCode('AGNI5')" class="text-[9px] font-black underline">AGNI5</button>
+              <button type="button" onclick="applyCartCouponCode('OIL5PLUS')" class="text-[9px] font-black underline">OIL5PLUS</button>
+              <button type="button" onclick="applyCartCouponCode('GONDIA10')" class="text-[9px] font-black underline">GONDIA10</button>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <input id="cartCouponInput" type="text" value="${appliedCouponCode || ''}" placeholder="AGNI5 / GONDIA10"
+              class="flex-1 px-2.5 py-1.5 rounded-lg border border-theme surface-card text-main text-xs font-black uppercase outline-none" />
+            <button type="button" onclick="applyCartCouponCode()"
+              class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black">Apply</button>
+          </div>
+        </div>
+
+        <!-- Wallet Deduction Toggle -->
+        <div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-extrabold text-main">GOAL GONDIA Wallet Use Karein</div>
+            <div class="text-[10px] text-emerald-600 dark:text-emerald-300 font-semibold">
+              ${canUseWallet ? `Available: ₹${user.walletBalance} (Bill se minus hoga)` : `Balance: ₹${user.walletBalance} (Min ₹10 rule)`}
+            </div>
+          </div>
+          <input type="checkbox" ${applyWalletInCart ? 'checked' : ''} ${!canUseWallet ? 'disabled' : ''}
+            onchange="applyWalletInCart = this.checked; renderCartDrawer();"
+            class="w-5 h-5 accent-emerald-600 rounded cursor-pointer" />
+        </div>
+
+        <!-- Bill Summary -->
+        <div class="surface-subtle p-3 rounded-2xl border border-theme space-y-1 text-xs">
+          <div class="flex justify-between text-mut"><span>MRP Total</span><span>₹${mrpSum}</span></div>
+          <div class="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold"><span>Store & Darjan Bachat</span><span>−₹${savingsSum}</span></div>
+          <div class="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold"><span>Wallet Balance Minus</span><span>−₹${walletDeduction}</span></div>
+          <div class="flex justify-between text-sm font-black text-main border-t border-theme pt-1.5">
+            <span>Final Payable</span><span>₹${finalBill}</span>
+          </div>
+          <div class="coupon-ticket px-2.5 py-1 flex justify-between text-[11px] font-black">
+            <span>🎟️ Coupon Cashback (Item ₹${itemCashbackSum} + Coupon ₹${couponBonus}):</span>
+            <span>+₹${cashbackSum}</span>
+          </div>
+        </div>
+
+        <!-- Delivery Address -->
+        <div>
+          <label class="block text-xs font-extrabold text-sec mb-1">Delivery Pata / Gaon</label>
+          <input id="cartAddressField" type="text" value="Mehatakheda, Post Kadikasa, Ta. Deori, Dist. Gondia - 441901"
+            class="w-full px-3 py-2 rounded-xl border border-theme surface-card text-main text-xs font-semibold outline-none focus:border-[#2874f0]" />
+        </div>
+
+        <!-- Payment Options: COD, GPay/PhonePe QR, Shop Pickup -->
+        <div>
+          <label class="block text-xs font-extrabold text-sec mb-1">Payment Mode Chunein</label>
+          <div class="grid grid-cols-3 gap-2">
+            ${['Cash on Delivery (COD)', 'Online UPI (GPay/PhonePe QR)', 'Shop Counter Pickup'].map(mode => `
+              <button type="button" onclick="selectedPaymentMethod='${mode}'; renderCartDrawer();"
+                class="p-2 rounded-xl border-2 text-center transition ${selectedPaymentMethod === mode ? 'border-[#2874f0] bg-blue-500/15 text-[#2874f0] dark:text-blue-300' : 'border-theme surface-card text-sec'}">
+                <div class="text-base">${mode.includes('COD') ? '💵' : mode.includes('UPI') ? '📲' : '🏪'}</div>
+                <div class="text-[10px] font-extrabold mt-0.5 leading-tight">${mode.includes('COD') ? 'Cash (COD)' : mode.includes('UPI') ? 'GPay / QR' : 'Shop Pickup'}</div>
+              </button>
+            `).join('')}
+          </div>
+
+          ${selectedPaymentMethod.includes('UPI') ? `
+            <div class="mt-2.5 p-3 rounded-2xl surface-subtle border border-blue-400/40 space-y-2.5 text-center">
+              ${getUpiBrandLogosHtml()}
+              ${getDetailedQrSvg('₹' + finalBill)}
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Dual Action Buttons: Online Order + Offline SMS Order -->
+        <div class="grid grid-cols-5 gap-2">
+          <button onclick="confirmCustomerOrder('online')"
+            class="col-span-3 py-3 rounded-2xl bg-[#2874f0] hover:bg-blue-700 text-white font-black text-xs shadow-lg transition active:scale-[0.98]">
+            ${isNetworkOnline ? `✓ Online Order (₹${finalBill})` : `💾 Save Offline Order (₹${finalBill})`}
+          </button>
+          <button onclick="confirmCustomerOrder('sms')"
+            class="col-span-2 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs shadow-lg transition active:scale-[0.98]">
+            📩 SMS Order
+          </button>
+        </div>
+      `;
+    }
+
+    function confirmCustomerOrder(mode = 'online') {
+      const db = loadDatabase();
+      const user = db.accounts[db.activeMobile];
+      if (!user || shoppingCart.length === 0) return;
+
+      const { netSum, cashbackSum } = getCartSummary();
+      const canUseWallet = user.walletBalance >= 10;
+      const walletDeduction = (canUseWallet && applyWalletInCart) ? Math.min(user.walletBalance, netSum) : 0;
+      const finalBill = netSum - walletDeduction;
+      const address = document.getElementById('cartAddressField').value.trim() || 'Mehatakheda, Kadikasa, Deori - 441901';
+
+      if (walletDeduction > 0) {
+        user.walletBalance -= walletDeduction;
+        user.ledger.unshift({
+          id: 'TX-' + Math.floor(100 + Math.random() * 900),
+          type: 'debit',
+          amount: walletDeduction,
+          title: '🛒 Kirana Order Payment Me Wallet Use',
+          time: 'Just Now'
+        });
+      }
+
+      const itemsText = shoppingCart.map(item => {
+        const p = KIRANA_PRODUCTS.find(prod => prod.id === item.id);
+        return `${item.qty}x ${p.name.split('(')[0].trim()}`;
+      }).join(', ');
+
+      const isSms = mode === 'sms';
+      const newOrder = {
+        id: (isSms ? 'SMS-' : 'ORD-') + Math.floor(100000 + Math.random() * 900000),
+        itemsText,
+        netPaid: finalBill,
+        walletUsed: walletDeduction,
+        cashbackEarn: cashbackSum,
+        cashbackDone: false,
+        orderChannel: isSms ? 'Offline SMS Order' : (isNetworkOnline ? 'Online App Order' : 'Offline Queued Order'),
+        synced: !isSms && isNetworkOnline,
+        paymentMethod: selectedPaymentMethod,
+        address,
+        step: 0,
+        createdAt: 'Just Now'
+      };
+
+      user.orders.unshift(newOrder);
+      saveDatabase(db);
+
+      const smsPayload = buildSmsOrderMessage(itemsText, address);
+      shoppingCart = [];
+      appliedCouponCode = null;
+      applyWalletInCart = false;
+      closeCartDrawer();
+      updateFloatingCart();
+      updateNetworkUI();
+
+      if (isSms) {
+        notify(`📩 Offline SMS Order ${newOrder.id} taiyar! SMS app khul raha hai...`, 'success');
+        window.location.href = `sms:${SHOP_SMS_NUMBER}?body=${encodeURIComponent(smsPayload)}`;
+      } else {
+        notify(`🎉 Order ${newOrder.id} Place Ho Gaya! A-to-Z Track dekhein.`, 'success');
+      }
+      switchTab('account');
+    }
+
+    // PARCHI PHOTO ORDER MODAL
+    function openParchiOrderModal() {
+      document.getElementById('parchiSheetBackdrop').classList.remove('hidden');
+    }
+
+    function closeParchiOrderModal() {
+      document.getElementById('parchiSheetBackdrop').classList.add('hidden');
+    }
+
+    function submitParchiOrder() {
+      const db = loadDatabase();
+      const user = db.accounts[db.activeMobile];
+      if (!user) return;
+      const note = document.getElementById('parchiNoteInput').value.trim() || 'Handwritten Kirana Parchi Photo Uploaded';
+      const newOrder = {
+        id: 'ORD-P' + Math.floor(10000 + Math.random() * 90000),
+        itemsText: `📸 Parchi Photo Order: ${note}`,
+        netPaid: 0,
+        walletUsed: 0,
+        cashbackEarn: 5,
+        cashbackDone: false,
+        orderChannel: isNetworkOnline ? 'Online Parchi Order' : 'Offline Parchi Queue',
+        synced: isNetworkOnline,
+        paymentMethod: 'Cash on Delivery (Bill on Pack)',
+        address: 'Mehatakheda, Post Kadikasa, Ta. Deori - 441901',
+        step: 0,
+        createdAt: 'Just Now'
+      };
+      user.orders.unshift(newOrder);
+      saveDatabase(db);
+      document.getElementById('parchiNoteInput').value = '';
+      closeParchiOrderModal();
+      updateNetworkUI();
+      notify(`📸 Parchi Order ${newOrder.id} bhej diya gaya!`, 'success');
+      switchTab('account');
+    }
+
+    // =========================================================================
+    // 4. IN-APP CSC DIGITAL SEVA CENTER (ZERO EXTERNAL LINKS)
+    // =========================================================================
+    function renderCscCards(gridId) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      grid.innerHTML = CSC_SERVICES.map(s => `
+        <div onclick="openCscSheet('${s.id}')"
+          class="cursor-pointer p-3 rounded-2xl border border-indigo-400/30 bg-indigo-500/10 hover:bg-indigo-500/15 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">${s.icon}</span>
+              <span class="text-[10px] font-black surface-card text-[#2874f0] dark:text-blue-300 px-2 py-0.5 rounded-full border border-theme">${s.fee}</span>
+            </div>
+            <div class="text-xs font-extrabold text-main mt-2 leading-snug">${s.title}</div>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-indigo-400/20 flex items-center justify-between text-[10px] font-extrabold text-[#2874f0] dark:text-blue-300">
+            <span>⏱ ${s.eta}</span>
+            <span>Apply →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCscSheet(serviceId) {
+      const s = CSC_SERVICES.find(item => item.id === serviceId);
+      const user = getActiveUser();
+      if (!s || !user) return;
+
+      document.getElementById('cscSheetContent').innerHTML = `
+        <div class="bg-indigo-500/10 border border-indigo-400/30 rounded-2xl p-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${s.icon}</span>
+            <div>
+              <h3 class="text-sm font-black text-main">${s.title}</h3>
+              <div class="text-[11px] font-bold text-[#2874f0] dark:text-blue-300">Seva Fee: ${s.fee} • Samay: ${s.eta}</div>
+            </div>
+          </div>
+          <div class="mt-2 surface-card p-2 rounded-xl border border-theme text-[11px] text-sec">
+            <strong>Zaroori Documents:</strong> ${s.docs}
+          </div>
+        </div>
+
+        <div class="mt-3 space-y-2.5">
+          <div>
+            <label class="block text-xs font-extrabold text-sec mb-1">Applicant Ka Pura Naam *</label>
+            <input id="cscAppName" type="text" value="${user.name}"
+              class="w-full px-3 py-2 rounded-xl border border-theme surface-card text-main text-xs font-bold outline-none focus:border-[#2874f0]" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-sec mb-1">Mobile Number *</label>
+            <input id="cscAppMobile" type="tel" value="${user.mobile}" readonly
+              class="w-full px-3 py-2 rounded-xl border border-theme surface-subtle text-mut text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-sec mb-1">Gaon / Village Chunein *</label>
+            <select id="cscAppVillage" class="w-full px-3 py-2 rounded-xl border border-theme surface-card text-main text-xs font-bold outline-none">
+              <option value="Mehatakheda (441901)">Mehatakheda (441901)</option>
+              <option value="Kadikasa (441901)">Kadikasa (441901)</option>
+              <option value="Deori Taluka (441901)">Deori Taluka (441901)</option>
+              <option value="Other Village (Dist. Gondia)">Other Village (Dist. Gondia)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-sec mb-1">Gat No. / Consumer No. / Reference *</label>
+            <input id="cscAppRef" type="text" placeholder="Details likhein..."
+              class="w-full px-3 py-2 rounded-xl border border-theme surface-card text-main text-xs font-bold outline-none focus:border-[#2874f0]" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-sec mb-1">Document Photo Attachment (Optional)</label>
+            <input id="cscAppFile" type="file" accept="image/*"
+              class="w-full text-xs text-sec file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-[#2874f0] file:text-white" />
+          </div>
+
+          <button onclick="submitCscApplication('${s.id}')"
+            class="w-full py-3 rounded-2xl bg-[#2874f0] hover:bg-blue-700 text-white font-black text-xs shadow-lg mt-1">
+            🏛️ Submit Application & Get CSC Token
+          </button>
+        </div>
+      `;
+      document.getElementById('cscSheetBackdrop').classList.remove('hidden');
+    }
+
+    function closeCscSheet() {
+      document.getElementById('cscSheetBackdrop').classList.add('hidden');
+    }
+
+    function submitCscApplication(serviceId) {
+      const s = CSC_SERVICES.find(item => item.id === serviceId);
+      const applicant = document.getElementById('cscAppName').value.trim();
+      const village = document.getElementById('cscAppVillage').value;
+      const refNo = document.getElementById('cscAppRef').value.trim() || 'Counter Document Verification';
+      const fileInput = document.getElementById('cscAppFile');
+      const docName = (fileInput && fileInput.files && fileInput.files[0]) ? fileInput.files[0].name : 'Photo_Attached.jpg';
+
+      if (!applicant) {
+        notify('Applicant ka naam dalein!', 'error');
+        return;
+      }
+
+      const db = loadDatabase();
+      const user = db.accounts[db.activeMobile];
+      const token = 'CSC-GG-' + Math.floor(1000 + Math.random() * 9000);
+
+      user.cscTokens.unshift({
+        token,
+        serviceTitle: s.title,
+        applicant,
+        village,
+        refNo,
+        docName,
+        status: 'Submitted & Verified',
+        createdAt: 'Just Now'
+      });
+
+      saveDatabase(db);
+      closeCscSheet();
+      notify(`✅ CSC Token ${token} Taiyar Ho Gaya!`, 'success');
+      switchTab('csc');
+    }
+
+    function renderCscTokensList() {
+      const user = getActiveUser();
+      const box = document.getElementById('cscTokensList');
+      if (!user || !box) return;
+
+      if (user.cscTokens.length === 0) {
+        box.innerHTML = `<div class="text-xs text-mut py-2">Abhi tak koi CSC application submit nahi kiya gaya hai.</div>`;
+        return;
+      }
+
+      box.innerHTML = user.cscTokens.map(t => `
+        <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-400/30">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#2874f0] dark:text-blue-300">${t.token}</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="shareCscTokenOnWhatsApp('${t.token}', '${t.serviceTitle}', '${t.applicant}')"
+                class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white">📲 Share</button>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-600 text-white">${t.status}</span>
+            </div>
+          </div>
+          <div class="text-xs font-extrabold text-main mt-1">${t.serviceTitle}</div>
+          <div class="text-[11px] text-sec mt-0.5">${t.applicant} • ${t.village} • ${t.refNo}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. WALLET & OFFLINE SHOP CASHBACK VOUCHER GENERATOR
+    // =========================================================================
+    function renderWalletView() {
+      const user = getActiveUser();
+      if (!user) return;
+
+      document.getElementById('walletMainBalance').textContent = `₹${user.walletBalance}`;
+      document.getElementById('walletSubInfo').textContent = `Wallet ID: ${user.walletId} • +91 ${user.mobile}`;
+      document.getElementById('walletTotalEarned').textContent = `₹${user.totalEarned}`;
+
+      const badge = document.getElementById('walletMinRuleBadge');
+      if (user.walletBalance >= 10) {
+        badge.textContent = '✓ Ready to Redeem (₹10+)';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-[#ffe500] text-slate-950 font-black';
+      } else {
+        badge.textContent = `₹${10 - user.walletBalance} aur chahiye`;
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-white/20 text-white font-bold';
+      }
+
+      const vBox = document.getElementById('generatedVouchersContainer');
+      if (user.vouchers.length === 0) {
+        vBox.innerHTML = '';
+      } else {
+        vBox.innerHTML = `<div class="text-[11px] font-black text-sec pt-1">Mere Shop Redeem Vouchers (Dukan Counter Par Dikhayein):</div>` +
+          user.vouchers.map(v => `
+            <div class="rounded-2xl border-2 border-dashed border-amber-500 bg-amber-500/10 p-3.5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-black uppercase tracking-wider bg-slate-900 text-[#ffe500] px-2 py-0.5 rounded">GOAL GONDIA VOUCHER</span>
+                <button onclick="shareVoucherOnWhatsApp('${v.code}', '${v.amount}', '${v.choice}')"
+                  class="text-[10px] font-black text-white bg-emerald-600 px-2.5 py-0.5 rounded-full shadow-sm active:scale-95">
+                  📲 WhatsApp Share
+                </button>
+              </div>
+
+              <div class="mt-2 flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] text-mut font-bold">SHOW THIS CODE AT SHOP</div>
+                  <div class="text-xl font-black tracking-widest text-main">${v.code}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xl font-black text-emerald-600 dark:text-emerald-400">₹${v.amount}</div>
+                  <div class="text-[10px] font-extrabold text-[#2874f0] dark:text-blue-300">${v.choice}</div>
+                </div>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-amber-400/30 flex items-center justify-between text-[10px] text-sec font-semibold">
+                <span>Mob: +91 ${user.mobile}</span>
+                <span class="tracking-[0.2em] font-black text-main">|||| || ||| ||||</span>
+                <span>${v.createdAt}</span>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      const ledgerBox = document.getElementById('walletLedgerContainer');
+      ledgerBox.innerHTML = user.ledger.map(item => `
+        <div class="py-2.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-extrabold text-main">${item.title}</div>
+            <div class="text-[10px] text-mut font-medium">${item.time}</div>
+          </div>
+          <span class="text-xs font-black ${item.type === 'credit' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">
+            ${item.type === 'credit' ? '+' : '−'}₹${item.amount}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function fillMaxVoucherAmount() {
+      const user = getActiveUser();
+      if (user) document.getElementById('voucherAmountInput').value = user.walletBalance;
+    }
+
+    function createShopCashbackVoucher() {
+      const db = loadDatabase();
+      const user = db.accounts[db.activeMobile];
+      if (!user) return;
+
+      const amt = parseInt(document.getElementById('voucherAmountInput').value, 10);
+      const choice = document.querySelector('input[name="voucherChoice"]:checked')?.value || 'Hand Cash (नकद पैसे)';
+
+      if (user.walletBalance < 10) {
+        notify('Minimum ₹10 wallet balance hona zaroori hai!', 'error');
+        return;
+      }
+      if (isNaN(amt) || amt < 10) {
+        notify('Kam se kam ₹10 ka voucher code banayein!', 'warn');
+        return;
+      }
+      if (amt > user.walletBalance) {
+        notify(`Aapke wallet me sirf ₹${user.walletBalance} available hain!`, 'error');
+        return;
+      }
+
+      const code = 'GG-' + Math.floor(1000 + Math.random() * 9000);
+      const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+      user.walletBalance -= amt;
+      user.ledger.unshift({
+        id: 'TX-' + Math.floor(100 + Math.random() * 900),
+        type: 'debit',
+        amount: amt,
+        title: `🎟️ Shop Redeem Voucher (${code}) — ${choice}`,
+        time: nowTime
+      });
+
+      user.vouchers.unshift({
+        code,
+        amount: amt,
+        choice,
+        createdAt: nowTime
+      });
+
+      saveDatabase(db);
+      document.getElementById('voucherAmountInput').value = '';
+      renderEntireApp();
+      notify(`🎟️ Voucher ${code} Ban Gaya! Dukan counter par dikhakar ₹${amt} lein.`, 'success');
+    }
+
+    // =========================================================================
+    // 6. A-TO-Z 5-STEP LIVE ORDER TRACKER (ONLINE + OFFLINE SMS)
+    // =========================================================================
+    function renderOrdersList() {
+      const user = getActiveUser();
+      const container = document.getElementById('ordersTrackerList');
+      if (!user || !container) return;
+
+      if (user.orders.length === 0) {
+        container.innerHTML = `<div class="text-xs text-mut text-center py-4">Abhi tak koi kirana order nahi hai.</div>`;
+        return;
+      }
+
+      container.innerHTML = user.orders.map(ord => `
+        <div class="p-3.5 rounded-2xl border border-theme surface-subtle space-y-2.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-black text-[#2874f0] dark:text-blue-300">${ord.id}</span>
+            <div class="flex items-center gap-1">
+              <span class="text-[9px] font-black px-2 py-0.5 rounded-full ${ord.orderChannel && ord.orderChannel.includes('SMS') ? 'bg-amber-400 text-slate-950' : 'bg-blue-500/15 text-[#2874f0] dark:text-blue-300'}">
+                ${ord.orderChannel || 'Online App Order'}
+              </span>
+              ${ord.synced === false ? `<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-rose-600 text-white">Pending Sync</span>` : ''}
+            </div>
+          </div>
+
+          <div class="text-xs font-extrabold text-main">${ord.itemsText}</div>
+          <div class="text-[11px] text-sec">
+            Bill: <strong>₹${ord.netPaid}</strong> ${ord.walletUsed > 0 ? `(Wallet −₹${ord.walletUsed})` : ''} • Coupon Cashback: <strong class="text-emerald-600 dark:text-emerald-400">+₹${ord.cashbackEarn}</strong>
+          </div>
+
+          <div class="pt-2 border-t border-theme space-y-1.5">
+            ${ORDER_FIVE_STEPS.map((label, idx) => {
+              const completed = idx <= ord.step;
+              return `
+                <div class="flex items-center gap-2">
+                  <div class="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black ${completed ? 'bg-emerald-600 text-white' : 'bg-slate-300 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">
+                    ${completed ? '✓' : idx + 1}
+                  </div>
+                  <span class="text-[11px] ${completed ? 'font-extrabold text-main' : 'text-mut'}">${label}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${ord.step < 4 ? `
+            <button onclick="simulateNextDeliveryStep('${ord.id}')"
+              class="w-full py-2 rounded-xl bg-[#2874f0] hover:bg-blue-700 text-white font-extrabold text-[11px] shadow-sm transition active:scale-[0.98]">
+              ⚡ Simulate Next Delivery Step (${ORDER_FIVE_STEPS[ord.step + 1]}) →
+            </button>
+          ` : `
+            <div class="text-center py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-black">
+              ✓ Order Completed & Coupon Cashback Credited
+            </div>
+          `}
+        </div>
+      `).join('');
+    }
+
+    function simulateNextDeliveryStep(orderId) {
+      const db = loadDatabase();
+      const user = db.accounts[db.activeMobile];
+      if (!user) return;
+
+      const ord = user.orders.find(o => o.id === orderId);
+      if (!ord || ord.step >= 4) return;
+
+      ord.step += 1;
+
+      if (ord.step >= 3 && !ord.cashbackDone) {
+        if (ord.cashbackEarn > 0) {
+          user.walletBalance += ord.cashbackEarn;
+          user.totalEarned += ord.cashbackEarn;
+          user.ledger.unshift({
+            id: 'TX-' + Math.floor(100 + Math.random() * 900),
+            type: 'credit',
+            amount: ord.cashbackEarn,
+            title: `🎟️ Order ${ord.id} Coupon Cashback Credited`,
+            time: 'Just Now'
+          });
+          notify(`🎉 ₹${ord.cashbackEarn} Coupon Cashback aapke wallet me jama ho gaya!`, 'success');
+        }
+        ord.cashbackDone = true;
+        ord.step = 4;
+      }
+
+      saveDatabase(db);
+      renderEntireApp();
+    }
+
+    // =========================================================================
+    // 7. SLIDING AI SAHAYAK ASSISTANT
+    // =========================================================================
+    function openAiDrawer() {
+      document.getElementById('aiBackdrop').classList.remove('hidden');
+      document.getElementById('aiSlideDrawer').classList.remove('translate-x-full');
+      if (document.getElementById('aiChatStream').children.length === 0) {
+        initAiWelcomeMessage();
+      }
+    }
+
+    function closeAiDrawer() {
+      document.getElementById('aiBackdrop').classList.add('hidden');
+      document.getElementById('aiSlideDrawer').classList.add('translate-x-full');
+    }
+
+    function initAiWelcomeMessage() {
+      const stream = document.getElementById('aiChatStream');
+      if (!stream) return;
+      const welcomes = {
+        en: 'Namaste! I am <strong>GOAL GONDIA AI Sahayak</strong>. Ask me for ₹5-₹20 Chhoti Jarurat packs, Tata Tea Agni & Everest Masala combos, Offline SMS orders, or CSC documents!',
+        hi: 'नमस्ते! मैं <strong>GOAL GONDIA AI सहायक</strong> हूँ। मुझसे ₹5-₹20 की छोटी ज़रूरत, Tata Agni चाय, Everest मसाला कॉम्बो, ऑफलाइन SMS ऑर्डर या CSC कागज़ात पूछें!',
+        mr: 'नमस्कार! मी <strong>GOAL GONDIA AI सहाय्यक</strong> आहे. मला ₹5-₹20 ची छोटी गरज, Tata Agni चहा, Everest मसाला कॉम्बो, ऑफलाईन SMS ऑर्डर किंवा CSC कागदपत्रे विचारा!'
+      };
+      stream.innerHTML = `
+        <div class="p-3 rounded-2xl bg-blue-500/10 border border-blue-400/30 text-main leading-relaxed">
+          ${welcomes[currentLang] || welcomes.en}
+        </div>
+      `;
+    }
+
+    function appendAiBubble(html, isUser = false) {
+      const stream = document.getElementById('aiChatStream');
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'ml-8 p-2.5 rounded-2xl bg-[#2874f0] text-white font-semibold'
+        : 'mr-4 p-3 rounded-2xl surface-subtle border border-theme text-main leading-relaxed space-y-2';
+      div.innerHTML = html;
+      stream.appendChild(div);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function addAiMiniComboToCart() {
+      addProductToCart('mini_agni_10', 1);
+      addProductToCart('mini_everest_haldi_10', 1);
+      addProductToCart('mini_everest_mirchi_10', 1);
+      addProductToCart('mini_parleg_5', 2);
+      closeAiDrawer();
+      openCartDrawer();
+    }
+
+    function addAiTeaMasalaOilCombo() {
+      addProductToCart('tea_agni_250g', 1);
+      addProductToCart('mas_everest_mirchi_100g', 1);
+      addProductToCart('oil_fortune_1l', 1);
+      closeAiDrawer();
+      openCartDrawer();
+    }
+
+    function askAiPreset(type) {
+      if (type === 'mini100') {
+        appendAiBubble('🪙 ₹40 me Chhoti Jarurat (₹5-₹10) pack banao', true);
+        appendAiBubble(`
+          <div class="font-black text-amber-600 dark:text-amber-300">🪙 AI Chhoti Jarurat Pack (Sirf ₹40):</div>
+          <ul class="list-disc pl-4 text-[11px] space-y-0.5">
+            <li>Tata Tea Agni Pouch — ₹10 (+₹1 Cashback)</li>
+            <li>Everest Haldi Pouch — ₹10 (+₹1 Cashback)</li>
+            <li>Everest Tikhalal Pouch — ₹10 (+₹1 Cashback)</li>
+            <li>2x Parle-G ₹5 Pack — ₹10</li>
+          </ul>
+          <button onclick="addAiMiniComboToCart()" class="w-full py-2 rounded-xl bg-[#ffe500] text-slate-950 font-black text-[11px]">
+            + Ek Click Me Cart Me Jodein (₹40)
+          </button>
+        `);
+      } else if (type === 'ration500') {
+        appendAiBubble('🧺 Tata Agni + Everest Masala + Oil Combo dikhao', true);
+        appendAiBubble(`
+          <div class="font-black text-[#2874f0] dark:text-blue-300">✨ Tea-Masala-Oil Combo (Total ₹252):</div>
+          <ul class="list-disc pl-4 text-[11px] space-y-0.5">
+            <li>Tata Tea Agni (250g) — ₹68 (+₹4 Cashback)</li>
+            <li>Everest Tikhalal Mirchi (100g) — ₹48 (+₹2 Cashback)</li>
+            <li>Fortune Sunlite Oil (1L) — ₹136 (+₹5 Cashback)</li>
+          </ul>
+          <div class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">🎟️ Total Cashback: +₹11 Wallet me!</div>
+          <button onclick="addAiTeaMasalaOilCombo()" class="w-full py-2 rounded-xl bg-emerald-600 text-white font-black text-[11px]">
+            + Teeno Cart Me Jodein
+          </button>
+        `);
+      } else if (type === 'cashback') {
+        appendAiBubble('🎟️ Sabse zyada coupon cashback kis par hai?', true);
+        const cbItems = KIRANA_PRODUCTS.filter(p => p.cashback >= 4).sort((a, b) => b.cashback - a.cashback);
+        appendAiBubble(`
+          <div class="font-black text-emerald-600 dark:text-emerald-400">🎟️ High Coupon Cashback Items:</div>
+          <div class="space-y-1 text-[11px]">
+            ${cbItems.map(p => `<div>• <strong>${p.name.split('(')[0]}</strong> (₹${p.price}): +₹${p.cashback}</div>`).join('')}
+          </div>
+          <div class="text-[10px] text-mut">Promo Codes: <strong>AGNI5</strong> (+₹5) & <strong>GONDIA10</strong> (+₹10)</div>
+        `);
+      } else if (type === 'csc') {
+        appendAiBubble('🏛️ CSC Seva ke liye kya documents lagenge?', true);
+        appendAiBubble(`
+          <div class="font-black text-indigo-500">🏛️ Zaroori CSC Documents:</div>
+          <ul class="list-disc pl-4 text-[11px] space-y-0.5">
+            <li><strong>Utpanna / Domicile:</strong> Aadhaar, Ration Card, Talathi Ahwal</li>
+            <li><strong>Jati Dakhla:</strong> Aadhaar, School TC, Father/Relative Proof</li>
+            <li><strong>7/12 & 8A Utara:</strong> Gat / Survey Number aur Mauza</li>
+          </ul>
+          <button onclick="closeAiDrawer(); switchTab('csc');" class="w-full py-1.5 rounded-xl bg-[#2874f0] text-white font-black text-[11px]">
+            CSC Form Kholein →
+          </button>
+        `);
+      }
+    }
+
+    function sendAiCustomQuery() {
+      const inp = document.getElementById('aiUserInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      const q = text.toLowerCase();
+
+      if (q.includes('5') || q.includes('10') || q.includes('chhoti') || q.includes('mini')) {
+        askAiPreset('mini100');
+      } else if (q.includes('agni') || q.includes('everest') || q.includes('tea') || q.includes('oil')) {
+        askAiPreset('ration500');
+      } else if (q.includes('cashback') || q.includes('coupon')) {
+        askAiPreset('cashback');
+      } else if (q.includes('csc') || q.includes('7/12') || q.includes('jati')) {
+        askAiPreset('csc');
+      } else {
+        appendAiBubble(text, true);
+        appendAiBubble(`
+          <div>Internet na ho tab bhi aap <strong>📩 Offline SMS Order</strong> se bina net order bhej sakte hain! Upar ke buttons se <strong>Chhoti Jarurat Pack</strong> ya <strong>Tata Agni-Everest Combo</strong> bhi चुन सकते hain.</div>
+        `);
+      }
+    }
+
+    // =========================================================================
+    // 8. LEGAL PAGES & ABOUT US SHEET
+    // =========================================================================
+    function openInfoSheet(type) {
+      const titles = {
+        about: 'About GOAL GONDIA & Shop Address',
+        privacy: 'Privacy Policy — GOAL GONDIA',
+        terms: 'Terms & Conditions (Online + Offline SMS & Cashback)',
+        declaration: 'Customer Declaration'
+      };
+
+      const bodies = {
+        about: `
+          <p><strong>GOAL GONDIA</strong> Mehatakheda, Kadikasa aur Deori kshetra ka apna desi Online + Offline Kirana Retail aur CSC Digital Seva Super App hai.</p>
+          <div class="p-3 rounded-2xl bg-blue-500/10 border border-blue-400/30 text-main font-bold">
+            📍 <strong>Dukan & CSC Kendra Pata:</strong><br/>
+            At. Mehatakheda, Post. Kadikasa,<br/>
+            Ta. Deori, Dist. Gondia,<br/>
+            Maharashtra - 441901
+          </div>
+          <p>Yahan ₹5 se ₹200 tak sabhi real saman (Tata Tea Agni, Everest Masala, Refined Oil, Darjan Sabun) online aur offline SMS dono se milta hai.</p>
+        `,
+        privacy: `
+          <p>1. <strong>Mobile Number Suraksha:</strong> Aapka 10-digit mobile number sirf aapke wallet balance, online/offline orders aur CSC tokens ke liye upyog hota hai.</p>
+          <p>2. <strong>Offline Local Storage:</strong> Bina internet ke bhi aapka cart aur offline orders mobile me surakshit rehte hain.</p>
+          <p>3. <strong>Auto-Restore:</strong> Dubara wahi mobile number dalne par aapka wallet aur history wapas milta hai.</p>
+        `,
+        terms: `
+          <p>1. <strong>₹5 Signup Cashback:</strong> Pehli baar registration karne par ₹5 wallet me milte hain.</p>
+          <p>2. <strong>Online & Offline SMS Order:</strong> Customer internet ke saath Online Order ya bina internet Offline SMS Order bhej sakte hain.</p>
+          <p>3. <strong>Dynamic Coupon Cashback:</strong> Har item ke coupon rate (₹1 se ₹7) aur promo coupon ke mutabik cashback order deliver hone par wallet me jama hota hai.</p>
+          <p>4. <strong>Minimum ₹10 Redemption:</strong> Wallet ₹10 hone par bill me use karein ya Shop Cashback Code banakar Hand Cash / Kirana Saman lein.</p>
+        `,
+        declaration: `
+          <p>Main ghoshna karta/karti hoon ki GOAL GONDIA app par mere dwara di gayi mobile number, delivery pata aur CSC application documents ki jankari satya hai.</p>
+        `
+      };
+
+      document.getElementById('infoSheetTitle').textContent = titles[type];
+      document.getElementById('infoSheetBody').innerHTML = bodies[type];
+      document.getElementById('infoSheetBackdrop').classList.remove('hidden');
+    }
+
+    function closeInfoSheet() {
+      document.getElementById('infoSheetBackdrop').classList.add('hidden');
+    }
+
+    // BOOT APP ON WINDOW LOAD
+    window.onload = function () {
+      const db = loadDatabase();
+      applyTheme(db.theme || 'light');
+      setAppLanguage(db.lang || 'en');
+      setupCarousels();
+      renderEntireApp();
+    };
+  </script>
+</body>
+</html>
